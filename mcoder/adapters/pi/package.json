@@ -1,0 +1,13 @@
+{
+  "name": "mcoder",
+  "version": "0.0.1",
+  "type": "module",
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./extensions/policy.js"
+    ]
+  }
+}

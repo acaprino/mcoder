@@ -1,0 +1,46 @@
+---
+id: typescript-react-development
+role: typescript-react-engineering
+when: —
+after: []
+reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report"]
+outputs: ["ts_react_implementation"]
+checks: ["types_and_hooks_sound", "ts_react_security_clean", "perf_hotspots_addressed", "vite_config_sound", "typecheck_and_lint_run"]
+intent_checks: {"ts-react.implement": ["types_and_hooks_sound", "ts_react_security_clean", "typecheck_and_lint_run"], "ts-react.performance": ["perf_hotspots_addressed", "types_and_hooks_sound", "typecheck_and_lint_run"], "ts-react.vite-config": ["vite_config_sound", "typecheck_and_lint_run"]}
+check_conditions: {"ts_react_security_clean": "The changed TypeScript or React code handles user inputs, URLs, raw HTML, auth/sessions, Server Actions, env vars, or filesystem/process operations.", "typecheck_and_lint_run": "The workspace allows local Node/TypeScript checks and has dependencies installed."}
+intents: [{"id": "ts-react.implement", "description": "Design, implement, or refactor TypeScript/JavaScript modules and React 18/19 components, hooks, state flows, forms, and boundaries using strict types, immutability, Rules of Hooks, accessible composition, and security hygiene.", "excludes": ["Writing or expanding Vitest/Jest/RTL test suites alone without changing production code.", "Diagnosing and fixing broken React/bundler compilation or hydration errors.", "Read-only TypeScript or React code review without modifying code.", "Pure Vite bundler configuration unrelated to application code.", "Non-JS/TS languages."]}, {"id": "ts-react.performance", "description": "Optimize React and TypeScript runtime or bundle performance across waterfalls, barrel imports, server/client fetching, re-renders, virtualization, rendering, and JS hot paths.", "excludes": ["Initial feature implementation unrelated to performance optimization.", "Read-only review without applying optimizations.", "Non-JS/TS languages."]}, {"id": "ts-react.vite-config", "description": "Configure or optimize Vite (vite.config.ts/js), plugins, env variables, dev proxy, manualChunks, optimizeDeps, library mode, SSR externals, HMR, and container/monorepo dev settings.", "excludes": ["Implementing React business components or state logic.", "Fixing broken JSX/TSX compile or hydration failures.", "Non-Vite bundlers unless migrating to Vite."]}]
+tools: [{"name": "filesystem-edit", "purpose": "Read and edit TypeScript, JSX/TSX, tsconfig.json, and vite.config files in the target workspace.", "required": true}, {"name": "shell-exec", "purpose": "Run typecheck (tsc --noEmit), eslint, prettier, or vite diagnostics when permitted by the target workspace.", "required": false}]
+hooks: []
+conflicts: []
+---
+
+# TypeScript, React & Vite Development
+
+Designs, implements, optimizes, and configures strict TypeScript, React 18/19 components/hooks, and Vite builds.
+
+## Behavior
+
+1. **Read context & originals:** inspect target files, `package.json`, `tsconfig.json`, `vite.config.*`, any design-system constraints in the project, and prior `ts_react_review_report`, `ts_react_test_suite`, or `ts_react_build_report` in `recorded_outputs`. Open only the needed sections in `<package_root>/scripts/ecc/skills/coding-standards/SKILL.source.md`, `react-patterns/SKILL.source.md`, `react-performance/SKILL.source.md`, `vite-patterns/SKILL.source.md`, plus `<package_root>/scripts/ecc/rules/typescript/` (`coding-style.md`, `patterns.md`, `security.md`), `<package_root>/scripts/ecc/rules/react/` (`coding-style.md`, `hooks.md`, `patterns.md`, `security.md`), and `<package_root>/scripts/ecc/rules/common/` (`coding-style.md`, `patterns.md`, `security.md`).
+2. **TypeScript discipline:** annotate exported/public APIs; use `unknown` + narrowing instead of `any`; prefer string literal unions over `enum`, `const`/`let` over `var`, strict equality `===`, immutable spread/copy updates, `Promise.all` for independent async work, Zod schema validation at boundaries, and structured logging (no `console.log`). Keep functions `< 50` lines, nesting `<= 4`, files focused (`200-400` typical, `800` soft ceiling).
+3. **React 18/19 composition & hooks:** render is pure (derive values during render, never via `useEffect`); keep hooks top-level and prefixed `use*`; clean up every effect (`AbortController`, timers, listeners); use functional updaters `setX(prev => ...)`; prefer local state -> lifted state -> Context (low-frequency only) -> external store (`useSyncExternalStore`) / server-state lib (TanStack Query/SWR/RSC); pair `<Suspense>` with `<ErrorBoundary>`; use React 19 `ref` prop, `useActionState`, `useOptimistic`, `useTransition`, `use()` where targeting React 19+; never use index `key` on dynamic lists, class components in new code, or components defined inside components. Respect any host project design-system rule forbidding custom CSS/classes.
+4. **Performance & security:** for `ts-react.performance`, apply the 8 priority tiers in `react-performance/SKILL.source.md` (parallelize waterfalls, avoid barrel imports, dynamic/conditional imports, server `React.cache`/minimal RSC props, SWR/TanStack Query & passive scroll listeners, avoid over-memoization and demote manual memo under React Compiler, virtualize `50+` complex rows, `<Activity>`, `Map`/`Set` lookups). Enforce security: no unsanitized `dangerouslySetInnerHTML`, validate URL schemes (`http:`/`https:`/`mailto:`), `rel="noopener noreferrer"` on `target="_blank"`, authenticate/validate every `"use server"` action, never expose secrets via `VITE_*`/`NEXT_PUBLIC_*` or `localStorage`.
+5. **Vite config & checks:** for `ts-react.vite-config`, use `defineConfig`, explicit `loadEnv(mode, root, ['VITE_'])` (never `''`), `vite-plugin-checker` or CI `tsc --noEmit` (since `vite build` does not type-check), `vite-tsconfig-paths`, `build.sourcemap: false` in prod, `manualChunks` object grouping, `optimizeDeps.include` for CJS deps, and externalized peer deps + `vite-plugin-dts` in `build.lib`. Run canonical `npm run typecheck` / `tsc --noEmit` and `eslint` when local execution is permitted by the project.
+
+## Output handoff
+
+Return `ts_react_implementation` as a JSON string summarizing changed/created TypeScript, React, or Vite files, key typing/hook/performance/security choices, and check status. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` command; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+
+## Checks
+
+- **types_and_hooks_sound**: strict TypeScript (no unjustified `any` or `console.log`), immutable updates, valid Rules of Hooks, pure derived values, effect cleanups, stable list keys, and accessible semantic markup.
+- **ts_react_security_clean**: boundary validation, safe HTML/URL handling, `noopener noreferrer`, authenticated Server Actions, and zero secrets in client bundles or `localStorage`.
+- **perf_hotspots_addressed**: waterfalls, barrel imports, re-render cascades, and rendering/JS hotspots addressed according to priority without premature memoization.
+- **vite_config_sound**: safe `loadEnv` prefix, prod sourcemap hygiene, externalized library peer deps, and type-check coverage outside `vite build`.
+- **typecheck_and_lint_run**: project typecheck and lint executed and reported (or marked `not-applicable` with reason when workspace policy defers builds to CI).
+
+## Sources
+
+- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/coding-standards/SKILL.md`, `skills/react-patterns/SKILL.md`, `skills/react-performance/SKILL.md` (adapted from Vercel Labs `react-best-practices` v1.0.0, MIT, copyright Vercel Engineering), `skills/vite-patterns/SKILL.md`, `rules/typescript/{coding-style,patterns,security}.md`, `rules/react/{coding-style,hooks,patterns,security}.md`, `rules/common/{coding-style,patterns,security}.md`, and the prettier/`tsc`/`console.log` guidance of `rules/typescript/hooks.md` (intake-only).
+- Intents mapped: `ts-react.implement`, `ts-react.performance`, `ts-react.vite-config`.
+- Coexistence (ADR-0017): dropped Claude-only `~/.claude/settings.json` hook wiring from `rules/typescript/hooks.md` and `security-reviewer` delegation from `rules/typescript/security.md`/`rules/react/security.md`; `rules/react/hooks.md` is packaged because it specifies React Hooks rules, not harness hooks; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected).
+- Relations: complementary with `typescript-react-testing` (bidirectional via `reads`), `typescript-react-build-fix` (bidirectional via `reads`), and `typescript-react-review` (bidirectional via `reads`); beside `python-*` and `rust-*` (distinct language tracks).

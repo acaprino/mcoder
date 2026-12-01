@@ -1,0 +1,17 @@
+{
+  "name": "mcoder",
+  "owner": {
+    "name": "Muro contributors"
+  },
+  "metadata": {
+    "description": "MCoder, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "mcoder",
+      "source": "./",
+      "description": "MCoder \u2014 unified multi-host coordinator plugin",
+      "version": "0.0.1"
+    }
+  ]
+}

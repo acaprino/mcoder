@@ -1,0 +1,110 @@
+{
+  "decisions": [
+    {
+      "source": "ecc",
+      "content": "skills/python-patterns/SKILL.md, rules/python/{coding-style,patterns,security}.md, rules/common/{coding-style,patterns,security}.md (idiomatic Python patterns, typing, immutability, size limits, boundary security, and package tooling)",
+      "form": "capability",
+      "targets": [
+        "python-development"
+      ],
+      "reason": "Breadth: MCoder spans multiple programming languages; Python engineering patterns apply only to Python development, refactoring, and tooling tasks. Timing: on demand. Fit: one cohesive Python development capability pointing to the packaged originals."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/python-testing/SKILL.md, rules/python/testing.md, rules/common/testing.md (pytest patterns, TDD RED-GREEN-REFACTOR, fixtures, parametrization, mocking with autospec, async tests, and 80%/100% coverage targets)",
+      "form": "capability",
+      "targets": [
+        "python-testing"
+      ],
+      "reason": "Breadth: Python testing and coverage tasks only. Timing: on demand. Fit: dedicated capability so TDD-first, test-only, and post-implementation testing compose cleanly."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/python-reviewer.md and commands/python-review.md (read-only Python review workflow, severity criteria, diagnostic commands, framework checks, version compatibility, and PASS/WARNING/FAIL verdict)",
+      "form": "capability",
+      "targets": [
+        "python-review"
+      ],
+      "reason": "Breadth: Python code review tasks only. Timing: on demand. Fit: read-only review capability separate from edits."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/coding-standards/SKILL.md, skills/react-patterns/SKILL.md, skills/react-performance/SKILL.md, skills/vite-patterns/SKILL.md, rules/typescript/{coding-style,patterns,security}.md, rules/react/{coding-style,hooks,patterns,security}.md (strict TypeScript, React 18/19 hooks & composition, 8-tier performance optimization, Vite 8+ config, and React/TS security)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-development"
+      ],
+      "reason": "Breadth: applies only to TypeScript, JavaScript, React, and Vite development, optimization, or configuration tasks. Timing: on demand. Fit: cohesive engineering capability with three intents (implement, performance, vite-config); rules/react/hooks.md ships because it defines React Hooks discipline, not harness hooks."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/react-testing/SKILL.md, commands/react-test.md, rules/react/testing.md, rules/typescript/testing.md (behavior-focused RTL testing, TDD, Vitest/Jest, MSW network mocking, renderHook, axe a11y checks, and layered coverage targets)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-testing"
+      ],
+      "reason": "Breadth: TypeScript and React test authoring and coverage tasks only. Timing: on demand. Fit: dedicated testing capability enabling TDD-first or post-implementation test suites independently of production edits."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/react-build-resolver.md and commands/react-build.md (surgical React/TSX/bundler/hydration build failure resolution across Vite, webpack, Next.js, CRA, Parcel, esbuild, Rsbuild, and Bun)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-build-fix"
+      ],
+      "reason": "Breadth: broken React/TypeScript/bundler builds and hydration mismatches only. Timing: on demand. Fit: separate surgical repair capability with strict 3-attempt stop conditions so build fixes never blur into feature refactoring."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/typescript-reviewer.md, agents/react-reviewer.md, commands/react-review.md (read-only TypeScript/JS and React code review across two non-overlapping lanes with severity format and PASS/WARNING/FAIL verdict)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-review"
+      ],
+      "reason": "Breadth: TypeScript/JS and React code review tasks only. Timing: on demand. Fit: unified read-only review capability with two intent-scoped lanes (ts-react.review-ts for pure TS/JS; ts-react.review-react for TSX/JSX running both TS and React lanes)."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/rust-patterns/SKILL.md, rules/rust/{coding-style,patterns,security}.md (ownership, borrowing, Cow, Result/? with thiserror/anyhow, enum state machines, traits, Tokio/concurrency, domain crate layout, and unsafe/FFI safety)",
+      "form": "capability",
+      "targets": [
+        "rust-development"
+      ],
+      "reason": "Breadth: Rust implementation and refactoring tasks only. Timing: on demand. Fit: cohesive Rust engineering capability pointing to the packaged originals."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/rust-testing/SKILL.md, commands/rust-test.md, rules/rust/testing.md (TDD RED-GREEN-REFACTOR, #[cfg(test)] unit tests, integration tests, rstest, proptest, mockall, #[tokio::test], doc tests, Criterion benchmarks, and cargo-llvm-cov coverage)",
+      "form": "capability",
+      "targets": [
+        "rust-testing"
+      ],
+      "reason": "Breadth: Rust testing, benchmarking, and coverage tasks only. Timing: on demand. Fit: dedicated Rust testing capability supporting TDD and standalone test expansion."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/rust-build-resolver.md and commands/rust-build.md (surgical resolution of cargo check/build, borrow-checker, lifetime, trait, Cargo.toml dependency/feature/MSRV, and clippy errors)",
+      "form": "capability",
+      "targets": [
+        "rust-build-fix"
+      ],
+      "reason": "Breadth: failing Rust compilation, borrow-checker, and Cargo dependency tasks only. Timing: on demand. Fit: separate surgical build-fix capability with explicit guardrails (no unsafe, no unwrap, 3-attempt stop rule)."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/rust-reviewer.md and commands/rust-review.md (read-only Rust code review covering safety, error handling, ownership, concurrency, quality, performance, best practices, and Approve/Warning/Block verdict)",
+      "form": "capability",
+      "targets": [
+        "rust-review"
+      ],
+      "reason": "Breadth: Rust code review tasks only. Timing: on demand. Fit: dedicated read-only review capability separate from code edits."
+    },
+    {
+      "source": "ecc",
+      "content": "rules/python/hooks.md, rules/typescript/hooks.md, rules/rust/hooks.md (~/.claude/settings.json PostToolUse/Stop hook suggestions), upstream slash command wrappers (/python-review, /react-review, /react-build, /react-test, /rust-review, /rust-build, /rust-test), agent persona/model frontmatter ('MUST BE USED', 'model: sonnet'), Prompt Defense Baseline boilerplate, and cross-agent delegation links (tdd-guide, security-reviewer, e2e-runner, /code-review, /build-fix, verification-loop)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Coexistence (ADR-0017): host-specific Claude settings advice, slash-command/subagent routing directives, and competing agent delegations conflict with MCoder's host-neutral coordinator. The three language hooks.md files ship no executable hook scripts; their actionable checks (black/ruff/mypy/print(), prettier/tsc/console.log, cargo fmt/clippy/check) are preserved inside the respective development and review capabilities, and all three files are listed in intake_only_paths so they do not ship."
+    }
+  ]
+}
