@@ -1,0 +1,78 @@
+{
+  "entries": [
+    {
+      "name": "mcoder-python",
+      "description": "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks). Not for non-Python languages.",
+      "capabilities": [
+        "python-development",
+        "python-testing",
+        "python-review"
+      ],
+      "absorbs": [
+        "python-patterns",
+        "python-testing",
+        "python-reviewer",
+        "python-review"
+      ]
+    },
+    {
+      "name": "mcoder-typescript-react",
+      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security). Not for Python, Rust, or full multi-page Playwright E2E suites.",
+      "capabilities": [
+        "typescript-react-development",
+        "typescript-react-testing",
+        "typescript-react-build-fix",
+        "typescript-react-review"
+      ],
+      "absorbs": [
+        "coding-standards",
+        "react-patterns",
+        "react-testing",
+        "react-performance",
+        "vite-patterns",
+        "typescript-reviewer",
+        "react-reviewer",
+        "react-build-resolver",
+        "react-review",
+        "react-build",
+        "react-test"
+      ]
+    },
+    {
+      "name": "mcoder-rust",
+      "description": "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants). Not for non-Rust languages.",
+      "capabilities": [
+        "rust-development",
+        "rust-testing",
+        "rust-build-fix",
+        "rust-review"
+      ],
+      "absorbs": [
+        "rust-patterns",
+        "rust-testing",
+        "rust-reviewer",
+        "rust-build-resolver",
+        "rust-review",
+        "rust-build",
+        "rust-test"
+      ]
+    },
+    {
+      "name": "mcoder-ponytail",
+      "description": "Use when reviewing any code change or cross-stack diff for correctness, load and needless complexity, auditing a whole repository beyond the diff, listing deliberate shortcut comments with ceilings and upgrade triggers, or explaining the Ponytail method, lite/full/ultra preferences or published benchmark. Not for language-specific static/framework lint reviews alone, visual design reviews, or applying code fixes.",
+      "capabilities": [
+        "engineering-review",
+        "engineering-debt",
+        "engineering-guidance"
+      ],
+      "absorbs": [
+        "ponytail",
+        "ponytail-review",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-help",
+        "ponytail-gain"
+      ]
+    }
+  ]
+}

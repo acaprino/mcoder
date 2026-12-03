@@ -28,7 +28,7 @@ Builds and verifies Python test suites with `pytest`, TDD discipline, fixtures, 
 
 ## Output handoff
 
-Return `python_test_suite` as a JSON string summarizing added/updated test files, fixtures/markers/config, `pytest` pass/fail results, and coverage percentage with uncovered critical lines. For a mapped step, submit outputs and checks via the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the `record --direct` line returned with the step. Read earlier outputs from `recorded_outputs` (or `<state_dir>/map.md`); never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `python_test_suite` as JSON `{"test_files": ["..."], "config_changed": ["..."], "pytest_result": {"passed": 0, "failed": 0, "skipped": 0}, "coverage_pct": null, "uncovered_critical": []}`. For a mapped step, submit outputs and checks via the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the `record --direct` line returned with the step. Read earlier outputs from `recorded_outputs` (or `<state_dir>/map.md`); never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 

@@ -27,7 +27,7 @@ Diagnoses and fixes React, JSX/TSX, bundler, dependency, and hydration failures 
 
 ## Output handoff
 
-Return `ts_react_build_report` as a JSON string containing detected build system, errors fixed, modified files, remaining blockers, and final `SUCCESS`/`FAILED` status. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `ts_react_build_report` as JSON `{"build_system": "...", "status": "SUCCESS|FAILED", "errors_fixed": [{"file": "...", "error": "...", "fix": "..."}], "files_modified": ["..."], "blockers": []}`. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 

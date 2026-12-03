@@ -7,7 +7,7 @@ reads: ["rust_implementation", "rust_test_suite", "rust_build_report"]
 outputs: ["rust_review_report"]
 checks: ["rust_diff_and_checks", "rust_findings_formatted", "rust_verdict_stated"]
 check_conditions: {"rust_diff_and_checks": "The workspace is a local Git/Cargo project where diff and/or cargo checks can run."}
-intents: [{"id": "rust.review", "description": "Perform a read-only Rust code review of modified .rs files covering memory/FFI safety, error handling, ownership/lifetimes, async/concurrency, code quality, performance, and idiomatic best practices, ending with an Approve/Warning/Block verdict.", "excludes": ["Implementing or refactoring Rust code directly without producing a review report.", "Fixing failing cargo build errors.", "Writing new Rust test suites.", "Reviewing non-Rust code."]}]
+intents: [{"id": "rust.review", "description": "Perform a read-only Rust code review of modified .rs files covering memory/FFI safety, error handling, ownership/lifetimes, async/concurrency, code quality, performance, and idiomatic best practices, ending with an Approve/Warning/Block verdict.", "excludes": ["Implementing or refactoring Rust code directly without producing a review report.", "Fixing failing cargo build errors.", "Writing new Rust test suites.", "Cross-stack diff reviews or whole-repository Ponytail audits (use engineering-review).", "Reviewing non-Rust code."]}]
 tools: [{"name": "filesystem-read", "purpose": "Inspect modified .rs files and Cargo.toml without modifying code.", "required": true}, {"name": "shell-exec", "purpose": "Run git diff, cargo check, cargo clippy -- -D warnings, cargo fmt --check, cargo test, cargo audit, and cargo deny check when permitted.", "required": false}]
 hooks: []
 conflicts: []
@@ -34,7 +34,7 @@ Audits Rust changes in read-only mode for safety, error handling, ownership, con
 
 ## Output handoff
 
-Return `rust_review_report` as a JSON string with reviewed files, diagnostic outcomes (or CI note), severity-ranked findings, counts, and Approve/Warning/Block verdict. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `rust_review_report` as JSON `{"files_reviewed": ["..."], "diagnostics": {"check": "...", "clippy": "...", "fmt": "...", "test": "..."}, "findings": [{"severity": "CRITICAL|HIGH|MEDIUM", "file": "path:line", "title": "...", "issue": "...", "fix": "..."}], "counts": {"critical": 0, "high": 0, "medium": 0}, "verdict": "Approve|Warning|Block"}`. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 
@@ -47,4 +47,4 @@ Return `rust_review_report` as a JSON string with reviewed files, diagnostic out
 - Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `agents/rust-reviewer.md`, `commands/rust-review.md`, plus `rules/rust/{coding-style,patterns,security}.md`, `rules/common/{coding-style,security}.md`, `skills/rust-patterns/SKILL.md` (reference), and the `cargo fmt`/`clippy`/`check` checks from `rules/rust/hooks.md` (intake-only).
 - Intents mapped: `rust.review`.
 - Coexistence (ADR-0017): dropped upstream `/rust-review` slash command wrapper, subagent frontmatter (`model: sonnet`, `MUST BE USED for Rust projects`), Prompt Defense Baseline boilerplate, and `/rust-test`/`/rust-build`/`/code-review` delegations so MCoder's coordinator handles routing.
-- Relations: complementary with `rust-development`, `rust-testing`, and `rust-build-fix` (all bidirectional via `reads`).
+- Relations: complementary with `rust-development`, `rust-testing`, and `rust-build-fix` (all bidirectional via `reads`); beside `engineering-review` (this owns Rust safety/ownership/clippy reviews; `engineering-review` owns cross-stack lean/load reviews and whole-repo audits).

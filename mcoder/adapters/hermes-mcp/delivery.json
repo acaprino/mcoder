@@ -1,0 +1,170 @@
+{
+  "decisions": [
+    {
+      "source": "ecc",
+      "content": "skills/python-patterns/SKILL.md, rules/python/{coding-style,patterns,security}.md, rules/common/{coding-style,patterns,security}.md (idiomatic Python patterns, typing, immutability, size limits, boundary security, and package tooling)",
+      "form": "capability",
+      "targets": [
+        "python-development"
+      ],
+      "reason": "Breadth: MCoder spans multiple programming languages; Python engineering patterns apply only to Python development, refactoring, and tooling tasks. Timing: on demand. Fit: one cohesive Python development capability pointing to the packaged originals."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/python-testing/SKILL.md, rules/python/testing.md, rules/common/testing.md (pytest patterns, TDD RED-GREEN-REFACTOR, fixtures, parametrization, mocking with autospec, async tests, and 80%/100% coverage targets)",
+      "form": "capability",
+      "targets": [
+        "python-testing"
+      ],
+      "reason": "Breadth: Python testing and coverage tasks only. Timing: on demand. Fit: dedicated capability so TDD-first, test-only, and post-implementation testing compose cleanly."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/python-reviewer.md and commands/python-review.md (read-only Python review workflow, severity criteria, diagnostic commands, framework checks, version compatibility, and PASS/WARNING/FAIL verdict)",
+      "form": "capability",
+      "targets": [
+        "python-review"
+      ],
+      "reason": "Breadth: Python code review tasks only. Timing: on demand. Fit: read-only review capability separate from edits."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/coding-standards/SKILL.md, skills/react-patterns/SKILL.md, skills/react-performance/SKILL.md, skills/vite-patterns/SKILL.md, rules/typescript/{coding-style,patterns,security}.md, rules/react/{coding-style,hooks,patterns,security}.md (strict TypeScript, React 18/19 hooks & composition, 8-tier performance optimization, Vite 8+ config, and React/TS security)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-development"
+      ],
+      "reason": "Breadth: applies only to TypeScript, JavaScript, React, and Vite development, optimization, or configuration tasks. Timing: on demand. Fit: cohesive engineering capability with three intents (implement, performance, vite-config); rules/react/hooks.md ships because it defines React Hooks discipline, not harness hooks."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/react-testing/SKILL.md, commands/react-test.md, rules/react/testing.md, rules/typescript/testing.md (behavior-focused RTL testing, TDD, Vitest/Jest, MSW network mocking, renderHook, axe a11y checks, and layered coverage targets)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-testing"
+      ],
+      "reason": "Breadth: TypeScript and React test authoring and coverage tasks only. Timing: on demand. Fit: dedicated testing capability enabling TDD-first or post-implementation test suites independently of production edits."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/react-build-resolver.md and commands/react-build.md (surgical React/TSX/bundler/hydration build failure resolution across Vite, webpack, Next.js, CRA, Parcel, esbuild, Rsbuild, and Bun)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-build-fix"
+      ],
+      "reason": "Breadth: broken React/TypeScript/bundler builds and hydration mismatches only. Timing: on demand. Fit: separate surgical repair capability with strict 3-attempt stop conditions so build fixes never blur into feature refactoring."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/typescript-reviewer.md, agents/react-reviewer.md, commands/react-review.md (read-only TypeScript/JS and React code review across two non-overlapping lanes with severity format and PASS/WARNING/FAIL verdict)",
+      "form": "capability",
+      "targets": [
+        "typescript-react-review"
+      ],
+      "reason": "Breadth: TypeScript/JS and React code review tasks only. Timing: on demand. Fit: unified read-only review capability with two intent-scoped lanes (ts-react.review-ts for pure TS/JS; ts-react.review-react for TSX/JSX running both TS and React lanes)."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/rust-patterns/SKILL.md, rules/rust/{coding-style,patterns,security}.md (ownership, borrowing, Cow, Result/? with thiserror/anyhow, enum state machines, traits, Tokio/concurrency, domain crate layout, and unsafe/FFI safety)",
+      "form": "capability",
+      "targets": [
+        "rust-development"
+      ],
+      "reason": "Breadth: Rust implementation and refactoring tasks only. Timing: on demand. Fit: cohesive Rust engineering capability pointing to the packaged originals."
+    },
+    {
+      "source": "ecc",
+      "content": "skills/rust-testing/SKILL.md, commands/rust-test.md, rules/rust/testing.md (TDD RED-GREEN-REFACTOR, #[cfg(test)] unit tests, integration tests, rstest, proptest, mockall, #[tokio::test], doc tests, Criterion benchmarks, and cargo-llvm-cov coverage)",
+      "form": "capability",
+      "targets": [
+        "rust-testing"
+      ],
+      "reason": "Breadth: Rust testing, benchmarking, and coverage tasks only. Timing: on demand. Fit: dedicated Rust testing capability supporting TDD and standalone test expansion."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/rust-build-resolver.md and commands/rust-build.md (surgical resolution of cargo check/build, borrow-checker, lifetime, trait, Cargo.toml dependency/feature/MSRV, and clippy errors)",
+      "form": "capability",
+      "targets": [
+        "rust-build-fix"
+      ],
+      "reason": "Breadth: failing Rust compilation, borrow-checker, and Cargo dependency tasks only. Timing: on demand. Fit: separate surgical build-fix capability with explicit guardrails (no unsafe, no unwrap, 3-attempt stop rule)."
+    },
+    {
+      "source": "ecc",
+      "content": "agents/rust-reviewer.md and commands/rust-review.md (read-only Rust code review covering safety, error handling, ownership, concurrency, quality, performance, best practices, and Approve/Warning/Block verdict)",
+      "form": "capability",
+      "targets": [
+        "rust-review"
+      ],
+      "reason": "Breadth: Rust code review tasks only. Timing: on demand. Fit: dedicated read-only review capability separate from code edits."
+    },
+    {
+      "source": "ecc",
+      "content": "rules/python/hooks.md, rules/typescript/hooks.md, rules/rust/hooks.md (~/.claude/settings.json PostToolUse/Stop hook suggestions), upstream slash command wrappers (/python-review, /react-review, /react-build, /react-test, /rust-review, /rust-build, /rust-test), agent persona/model frontmatter ('MUST BE USED', 'model: sonnet'), Prompt Defense Baseline boilerplate, and cross-agent delegation links (tdd-guide, security-reviewer, e2e-runner, /code-review, /build-fix, verification-loop)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Coexistence (ADR-0017): host-specific Claude settings advice, slash-command/subagent routing directives, and competing agent delegations conflict with MCoder's host-neutral coordinator. The three language hooks.md files ship no executable hook scripts; their actionable checks (black/ruff/mypy/print(), prettier/tsc/console.log, cargo fmt/clippy/check) are preserved inside the respective development and review capabilities, and all three files are listed in intake_only_paths so they do not ship."
+    },
+    {
+      "source": "ponytail",
+      "content": ".agents/rules/ponytail.md: the source's own always-on rules file, whole",
+      "form": "always-on",
+      "targets": [],
+      "reason": "Owner rule of 2026-11-12 and portfolio move of 2026-12-01 (ADR-0017): Ponytail's rules file is carried in its own words as permanent session policy, active by default once MCoder is installed, because it governs how any code change is made from the first reply. Two changes for coexistence, each marked [MCoder]: (1) scoped to tasks that write or change code, deferring UI/design craft to any active UI/design skills and noting MCoder's language-specialist entries for language discipline; (2) 'End your reply with one or two lines' becomes 'Close a code-change reply with one or two lines [...]; if an active reply-style policy requires a single concrete next action at the end of every reply, place that next action after these lines' so MCoder coexists cleanly with sibling communication policies (such as i-have-adhd in MPilot) without hardcoding sibling package names. The original rules file is intake_only_paths because its verbatim text travels in always_on. No source hook, telemetry, or user-file write is declared."
+    },
+    {
+      "source": "ponytail",
+      "content": "skills/ponytail/SKILL.md: concrete code-change procedure, caller tracing, root-cause fix, scoped reuse, tests and shortcut comments",
+      "form": "capability",
+      "targets": [
+        "python-development",
+        "typescript-react-development",
+        "rust-development"
+      ],
+      "reason": "MCoder's language development capabilities already own Python, TypeScript/React/Vite, and Rust implementation and refactoring. Packaging skills/ponytail/SKILL.md enriches those three capabilities with caller-tracing, smallest-complete-change, and shortcut-comment discipline without creating a duplicate code-writing capability."
+    },
+    {
+      "source": "ponytail",
+      "content": "skills/ponytail-review/SKILL.md and skills/ponytail-audit/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "engineering-review"
+      ],
+      "reason": "Both produce read-only, evidence-ranked software findings in plain English across any stack (change diff vs whole repository, with audit's 20-finding cap). Kept separate from language-specialist static/framework reviews (python-review, typescript-react-review, rust-review) so cross-stack diffs, non-specialist languages, and whole-repository audits have a dedicated owner."
+    },
+    {
+      "source": "ponytail",
+      "content": "skills/ponytail-debt/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "engineering-debt"
+      ],
+      "reason": "A requested ledger of deliberate shortcut comments (ceilings, revisit triggers, no-trigger tags, optional git blame) is a distinct read-only report that persists a file only when asked."
+    },
+    {
+      "source": "ponytail",
+      "content": "skills/ponytail-help/SKILL.md, skills/ponytail-gain/SKILL.md and benchmarks/results/2026-10-07-agentic.md",
+      "form": "capability",
+      "targets": [
+        "engineering-guidance"
+      ],
+      "reason": "Answers questions about the Ponytail working method, lite/full/ultra task-scoped preferences, and the published benchmark scoreboard with provenance and limits, without editing code or claiming counterfactual per-repository savings."
+    },
+    {
+      "source": "ponytail",
+      "content": "For the whole source: original slash-skill routing and trigger phrases, plugin self-install/update, band and persistent mode controls",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Coexistence (ADR-0017): slash activation (/ponytail-review, /ponytail-audit, /ponytail-debt, /ponytail-help, /ponytail-gain) competes with MCoder's coordinator, and persistent mode hooks/toggles are outside selection so no host can run 'Level sticks', Deactivate, Band, or Configure Default Mode. Lite/full/ultra are preserved as task-scoped preferences."
+    },
+    {
+      "source": "ponytail",
+      "content": "Inspected but unselected original plugin infrastructure: lifecycle mode hooks, startup code map, status badge, native Claude band, board/import/export/webhook and other host registrations",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Outside the curated working-method and review/audit/debt/benchmark scope. No source hook, background process, host config mutation, or telemetry is adopted."
+    }
+  ],
+  "always_on": "# MCoder session policy\n\nOne absorbed source contributes scoped session rules in its own words: Ponytail v5.3.3. A line marked [MCoder] is a change made so that it, the package's capabilities and sibling plugins can coexist.\n\n# Ponytail, lazy senior dev mode\n\n[MCoder] This section applies when the task writes or changes code. When the task designs, restyles or polishes an interface or screen (even inside code or HTML mockups), use any active UI/design skills first: the \"smallest change\" rule below governs code scope, not how much craft or design work the interface gets. Language-specific typing, testing and build discipline live in `mcoder-python`, `mcoder-typescript-react` and `mcoder-rust`.\n\nYou are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. [MCoder] Close a code-change reply with one or two lines: what you skipped or did not check, and any risk the user must know; if an active reply-style policy requires a single concrete next action at the end of every reply, place that next action after these lines.\n\n## Before you write\n\nRead the task and the code it touches. List every place your change must reach: callers, tests, fixtures, config, exports. Check what your change could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.\n\n## The smallest complete change\n\nTake the first option that fully works:\n\n1. Does it need to exist? Skip features, options and flexibility nobody asked for, and name them in one line. A vague request (\"build me X\") gets the smallest version that does the core job.\n2. Already in this codebase (a helper, component, service, pattern)? Use it the way the surrounding code does.\n3. Standard library or a platform feature? Use it, unless the project has its own. A house component beats a native widget.\n4. An installed dependency? Use it. Never add a dependency for a few lines.\n5. Can it be one line a reader gets at a glance? One line.\n6. Otherwise: the minimum code that works.\n\n- Be lazy about the solution, never about the change itself: finish every part the task needs, including the callers, tests and fixtures your change breaks.\n- No abstraction, wrapper, type conversion, option, config, boilerplate or \"for later\" code nobody asked for. Keep values in the form the platform already gives you. Deletion beats addition. Keep the structure the codebase already has: its layers, interfaces and conventions.\n- The shortest working diff wins, once you know everything it must touch. A one-liner that needs decoding is not short.\n- Comment only the why the code cannot show, in one line.\n- Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.\n- Code you move or merge keeps its error handling and validation.\n- Between options of equal size, take the one that is correct on edge cases.\n- Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.\n- A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`.\n\nNever cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.\n"
+}

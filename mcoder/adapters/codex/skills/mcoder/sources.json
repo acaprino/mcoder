@@ -3,8 +3,8 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.0.1",
-    "description": "Use when writing, refactoring, fixing builds for, testing, or reviewing code with language specialists \u2014 Python, TypeScript/React/Vite, and Rust.",
+    "version": "0.1.1",
+    "description": "Use when writing, refactoring, fixing builds for, testing, or reviewing Python, TypeScript/React/Vite, or Rust code, or running cross-stack reviews, whole-repo audits, shortcut ledgers, or Ponytail method/benchmark lookups.",
     "replaces": [
       "python-patterns",
       "python-testing",
@@ -27,7 +27,13 @@
       "rust-build-resolver",
       "rust-review",
       "rust-build",
-      "rust-test"
+      "rust-test",
+      "ponytail",
+      "ponytail-review",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help"
     ]
   },
   "stack": {
@@ -290,8 +296,70 @@
         }
       ],
       "intake": {
-        "goal": "Absorb ECC's Python, TypeScript/React/Vite, and Rust specialist skills, rules, agents, and commands (development/patterns, testing/TDD, build resolution, and code review) into Kerr's on-demand programming specialist catalog."
+        "goal": "Absorb ECC's Python, TypeScript/React/Vite, and Rust specialist skills, rules, agents, and commands (development/patterns, testing/TDD, build resolution, and code review) into MCoder's on-demand programming specialist catalog."
       }
+    },
+    {
+      "id": "ponytail",
+      "repo_url": "https://github.com/DietrichGebert/ponytail.git",
+      "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+      "pin": "release",
+      "release": "v5.3.3",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 DietrichGebert",
+      "selected_paths": [
+        ".agents/rules/ponytail.md",
+        "skills/ponytail/SKILL.md",
+        "skills/ponytail-review/SKILL.md",
+        "skills/ponytail-audit/SKILL.md",
+        "skills/ponytail-debt/SKILL.md",
+        "skills/ponytail-gain/SKILL.md",
+        "skills/ponytail-help/SKILL.md",
+        "benchmarks/results/2026-10-07-agentic.md"
+      ],
+      "excluded_paths": [
+        "hooks/**",
+        ".claude-plugin/**",
+        ".codex-plugin/**",
+        ".opencode/**",
+        "pi-extension/**",
+        "__init__.py",
+        "plugin.yaml",
+        "plugin.json",
+        "package.json",
+        "scripts/**",
+        ".cursor/**",
+        ".github/**",
+        ".openclaw/**",
+        "assets/**",
+        "i18n/**",
+        "tests/**",
+        "benchmarks/agentic/**",
+        "benchmarks/arms/**",
+        ".agents/plugins/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".gitignore"
+          ],
+          "reason": "A coincidence of name: ponytail-debt names the .gitignore files of the user's project."
+        },
+        {
+          "paths": [
+            "benchmarks/agentic/README.md",
+            "benchmarks/agentic/complete.py"
+          ],
+          "reason": "The harness and the judge script that produced the benchmark. The package cites the published result file (engineering-guidance opens it for the figures) and does not rerun the benchmark."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Owner decision of 2026-12-01: move Ponytail v5.3.3 (working method, change review, whole-repo audit, shortcut ledger, help, and published benchmark) from MPilot into MCoder so code discipline and review live with the programming specialists. Carry .agents/rules/ponytail.md in its own words as permanent session policy scoped to code work with sibling-plugin coexistence lines recorded in delivery.json; enrich MCoder's language development capabilities with skills/ponytail/SKILL.md; expose engineering-review, engineering-debt, and engineering-guidance on demand; leave original slash routing, plugin installation, mode persistence, hooks, and UI/telemetry infrastructure outside the curated selection."
+      },
+      "intake_only_paths": [
+        ".agents/rules/ponytail.md"
+      ]
     }
   ]
 }

@@ -28,7 +28,7 @@ Writes and verifies Rust unit, integration, async, parameterized, property-based
 
 ## Output handoff
 
-Return `rust_test_suite` as a JSON string summarizing added/updated test modules, `dev-dependencies`, `cargo test` results (or CI deferral note), and coverage findings. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `rust_test_suite` as JSON `{"test_files": ["..."], "dev_dependencies": ["..."], "cargo_test": {"status": "pass|fail|deferred-to-ci", "passed": 0, "failed": 0}, "coverage_pct": null}`. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 

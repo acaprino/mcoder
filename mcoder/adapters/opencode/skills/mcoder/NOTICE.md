@@ -1,9 +1,13 @@
-MCoder v0.0.1 — Aggregated NOTICE
+MCoder v0.1.1 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MCoder:
 
 - ecc — MIT (see LICENSES/ecc.txt)
   Copyright (c) 2026 Affaan Mustafa
+  Modified and merged into MCoder.
+
+- ponytail — MIT (see LICENSES/ponytail.txt)
+  Copyright (c) 2026 DietrichGebert
   Modified and merged into MCoder.
 
 Runtime Dependencies (Not Bundled):

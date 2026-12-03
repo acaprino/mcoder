@@ -148,12 +148,32 @@
       "questions": []
     },
     {
+      "title": "Whole-repository Ponytail audit and shortcut ledger",
+      "task": "Audit this whole repository for concrete bugs, scale issues, missing tests, and dead code, and also list every shortcut: comment that is missing an upgrade trigger.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "engineering-review",
+          "intent": "engineering.codebase-audit",
+          "reason": "Audit the full repository beyond a single diff for concrete risks and lean cuts."
+        },
+        {
+          "capability": "engineering-debt",
+          "intent": "engineering.shortcut-ledger",
+          "reason": "Inventory deliberate shortcut comments and flag entries missing an upgrade trigger."
+        }
+      ],
+      "reason": "Two complementary read-only Ponytail reports with separate outputs and zero code edits.",
+      "questions": []
+    },
+    {
       "title": "Language outside current catalog",
       "task": "Write a Go gRPC microservice with goroutine worker pools and table-driven Go tests.",
       "stack_tokens": [],
       "status": "no_match",
       "selections": [],
-      "reason": "MCoder 0.0.1 covers Python, TypeScript/React/Vite, and Rust only; Go specialists are not yet in the catalog.",
+      "reason": "MCoder covers Python, TypeScript/React/Vite, and Rust specialists plus Ponytail review/audit/debt/guidance; Go language implementation is not in the catalog.",
       "questions": []
     }
   ]

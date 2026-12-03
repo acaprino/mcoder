@@ -56,6 +56,23 @@
         "rust-build",
         "rust-test"
       ]
+    },
+    {
+      "name": "mcoder-ponytail",
+      "description": "Use when reviewing any code change or cross-stack diff for correctness, load and needless complexity, auditing a whole repository beyond the diff, listing deliberate shortcut comments with ceilings and upgrade triggers, or explaining the Ponytail method, lite/full/ultra preferences or published benchmark. Not for language-specific static/framework lint reviews alone, visual design reviews, or applying code fixes.",
+      "capabilities": [
+        "engineering-review",
+        "engineering-debt",
+        "engineering-guidance"
+      ],
+      "absorbs": [
+        "ponytail",
+        "ponytail-review",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-help",
+        "ponytail-gain"
+      ]
     }
   ]
 }

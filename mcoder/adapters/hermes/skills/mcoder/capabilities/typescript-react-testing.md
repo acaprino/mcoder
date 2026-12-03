@@ -28,7 +28,7 @@ Writes and verifies behavior-focused TypeScript and React tests with TDD, React 
 
 ## Output handoff
 
-Return `ts_react_test_suite` as a JSON string summarizing added/updated test files, MSW/provider setup, runner pass/fail output (or CI deferral note), and coverage metrics against layer targets. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `ts_react_test_suite` as JSON `{"test_files": ["..."], "setup_files": ["..."], "runner_result": {"runner": "vitest|jest|node", "passed": 0, "failed": 0, "deferred_to_ci": false}, "coverage": {"lines_pct": null, "branches_pct": null, "gaps": []}}`. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 

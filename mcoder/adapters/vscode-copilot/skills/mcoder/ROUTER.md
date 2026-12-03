@@ -15,14 +15,17 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 | rust-testing | rust-testing | — | — | rust_test_suite | rust.test-write, rust.test-coverage |
 | rust-build-fix | rust-build-fix | — | — | rust_build_report | rust.build-fix |
 | rust-review | rust-review | — | — | rust_review_report | rust.review |
+| engineering-review | engineering-reviewer | — | — | code_review_findings, code_review_coverage | engineering.change-review, engineering.codebase-audit |
+| engineering-debt | engineering-debt-reporter | — | — | shortcut_ledger | engineering.shortcut-ledger |
+| engineering-guidance | engineering-method-guide | — | — | engineering_guidance | engineering.working-guidance, engineering.benchmark-evidence |
 
 ## Harmonization record
 
-- Source `ecc` (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): 11 on-demand capabilities across three language tracks (`mcoder-python`, `mcoder-typescript-react`, `mcoder-rust`). All remain on demand with zero `always_on` session text and zero active hooks (`delivery.json`).
-- Coexistence (ADR-0017): `rules/{python,typescript,rust}/hooks.md` are `intake_only_paths` (actionable lint/typecheck/`print()`/`console.log` checks kept; Claude-only `~/.claude/settings.json` hook notes dropped); `rules/react/hooks.md` ships because it defines React Hooks rules, not harness hooks. `typescript-reviewer` and `react-reviewer` are unified in `typescript-react-review` with two intent-scoped lanes (`ts-react.review-ts` vs `ts-react.review-react`) matching ECC's non-overlapping boundary. Upstream slash commands, subagent personas, and cross-agent delegations are dropped.
-- Links wired within each language track (bidirectional optional data flow via `reads`, zero forced `after` prerequisites so standalone, TDD, build-fix, and full delivery pipelines compose cleanly; cost: extra step only when requested):
-  - `python-{development,testing,review}`: complementary via `python_implementation`, `python_test_suite`, `python_review_report`.
-  - `typescript-react-{development,testing,build-fix,review}`: complementary via `ts_react_implementation`, `ts_react_test_suite`, `ts_react_build_report`, `ts_react_review_report`.
-  - `rust-{development,testing,build-fix,review}`: complementary via `rust_implementation`, `rust_test_suite`, `rust_build_report`, `rust_review_report`.
-- Cross-track relations: Python, TypeScript/React/Vite, and Rust tracks sit beside each other with distinct outputs and can be combined sequentially in polyglot tasks (e.g., Rust backend/Tauri + React/TypeScript UI).
-- LLM scenario review (separate from mechanical validation): verified single-track, TDD, surgical build-fix, TS-only vs React review, polyglot Rust+React, non-catalog `no_match` (Go), and ambiguous `needs_clarification` paths.
+- Source `ecc` (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): 11 on-demand capabilities across three language tracks (`mcoder-python`, `mcoder-typescript-react`, `mcoder-rust`). Zero active hooks (`delivery.json`).
+- Source `ponytail` (`DietrichGebert/ponytail`, release `v5.3.3`, commit `7801d061243d7b753bad0e0b3c057cd250b11755`, moved from MPilot on 2026-12-01): permanent code-change policy (`.agents/rules/ponytail.md` verbatim with `[MCoder]` coexistence lines for UI/design skills and sibling reply-style rules), `skills/ponytail/SKILL.md` enriching the three `*-development` capabilities, plus 3 on-demand capabilities under `mcoder-ponytail` (`engineering-review`, `engineering-debt`, `engineering-guidance`).
+- Coexistence (ADR-0017): `rules/{python,typescript,rust}/hooks.md` and `.agents/rules/ponytail.md` are `intake_only_paths`; `rules/react/hooks.md` ships because it defines React Hooks rules. `typescript-reviewer` and `react-reviewer` share `typescript-react-review` (`ts-react.review-ts` vs `ts-react.review-react`). Upstream slash commands, subagent personas, mode toggles, band/UI, and cross-agent delegations are dropped.
+- Links wired (all optional `reads`, zero forced `after` prerequisites so standalone, TDD, build-fix, review, and full delivery pipelines compose cleanly):
+  - Within each language track: bidirectional `reads` between `*-development`, `*-testing`, `*-build-fix`, and `*-review`.
+  - Cross-source (`ecc` ↔ `ponytail`): `engineering-review` reads `python_implementation`, `ts_react_implementation`, and `rust_implementation` when auditing recently written cross-stack code; `python-development`, `typescript-react-development`, and `rust-development` apply Ponytail's smallest-complete-change and `shortcut:` discipline while leaving language idioms to ECC.
+- Boundary between reviews: single-language static/type/framework reviews belong to `python-review`, `typescript-react-review`, or `rust-review`; cross-stack diffs, lean/load/caller-trace reviews, and whole-repository audits belong to `engineering-review`.
+- ADR-0041/0042 pass (2026-12-01): added explicit JSON output handoff shapes to all 14 capabilities, explicit `when` branches on multi-intent dev/review capabilities, trimmed intents >280 chars, and added `trigger-eval-cases.json`.

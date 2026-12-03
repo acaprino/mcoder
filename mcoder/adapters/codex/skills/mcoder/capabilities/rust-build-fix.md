@@ -27,7 +27,7 @@ Fixes Rust compilation, borrow-checker, lifetime, trait, Cargo dependency, and c
 
 ## Output handoff
 
-Return `rust_build_report` as a JSON string summarizing error codes resolved, files modified, remaining blockers, and final `SUCCESS`/`FAILED` status (or CI deferral note). Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
+Return `rust_build_report` as JSON `{"status": "SUCCESS|FAILED|DEFERRED-TO-CI", "errors_fixed": [{"file": "...", "code": "E0502", "fix": "..."}], "files_modified": ["..."], "blockers": []}`. Submit mapped steps via the coordinator's `step`/`record` command with `map_id` and `capability`, or run the returned `record --direct` line; never edit `<state_dir>/map.md` or `<state_dir>/state.json` directly.
 
 ## Checks
 
