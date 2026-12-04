@@ -12,6 +12,7 @@ tools: [{"name": "filesystem-edit", "purpose": "Apply minimal, surgical edits to
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Rust Build Resolver
 

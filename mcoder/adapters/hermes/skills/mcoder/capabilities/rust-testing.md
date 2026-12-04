@@ -13,6 +13,7 @@ tools: [{"name": "filesystem-edit", "purpose": "Create or edit #[cfg(test)] unit
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Rust Testing
 

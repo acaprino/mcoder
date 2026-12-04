@@ -10,6 +10,7 @@ tools: [{"name":"file-access","purpose":"Read actual source comments and, only i
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Engineering Shortcut Ledger
 

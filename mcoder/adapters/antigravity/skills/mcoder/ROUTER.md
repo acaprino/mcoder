@@ -18,6 +18,11 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 | engineering-review | engineering-reviewer | — | — | code_review_findings, code_review_coverage | engineering.change-review, engineering.codebase-audit |
 | engineering-debt | engineering-debt-reporter | — | — | shortcut_ledger | engineering.shortcut-ledger |
 | engineering-guidance | engineering-method-guide | — | — | engineering_guidance | engineering.working-guidance, engineering.benchmark-evidence |
+| test-gap-analysis | test-gap-analyst | — | — | test_gap_report | test-gap.assess, test-gap.per-test, test-gap.verify, test-gap.close |
+| silent-failure-review | error-handling-reviewer | — | — | silent_failure_report | engineering.silent-failure-review |
+| postgres-engineering | postgres-specialist | — | — | postgres_changes_or_findings | data.postgres |
+| redis-engineering | redis-specialist | — | — | redis_changes_or_findings | data.redis |
+| context7-docs | library-documentation | — | — | library_documentation | engineering.library-docs |
 
 ## Harmonization record
 
@@ -29,3 +34,9 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
   - Cross-source (`ecc` ↔ `ponytail`): `engineering-review` reads `python_implementation`, `ts_react_implementation`, and `rust_implementation` when auditing recently written cross-stack code; `python-development`, `typescript-react-development`, and `rust-development` apply Ponytail's smallest-complete-change and `shortcut:` discipline while leaving language idioms to ECC.
 - Boundary between reviews: single-language static/type/framework reviews belong to `python-review`, `typescript-react-review`, or `rust-review`; cross-stack diffs, lean/load/caller-trace reviews, and whole-repository audits belong to `engineering-review`.
 - ADR-0041/0042 pass (2026-12-01): added explicit JSON output handoff shapes to all 14 capabilities, explicit `when` branches on multi-intent dev/review capabilities, trimmed intents >280 chars, and added `trigger-eval-cases.json`.
+
+## Store integrations
+
+- Test gap analysis complements language-specific testing and review. General engineering review can use a prior analysis as evidence about missing tests. Silent Failure Hunter covers an explicit error-handling review and can consume earlier review findings.
+- PostgreSQL and Redis own their respective data and client contracts. Their findings inform code review and their outcomes inform complementary app implementation, when both are requested.
+- Context7 documentation can be used directly, or upstream of database and language work when library or API evidence matters. The rest of the catalog has no forced prerequisite on it.

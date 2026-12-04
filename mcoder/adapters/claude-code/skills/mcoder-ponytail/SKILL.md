@@ -1,13 +1,13 @@
 ---
 name: mcoder-ponytail
-description: "Use when reviewing any code change or cross-stack diff for correctness, load and needless complexity, auditing a whole repository beyond the diff, listing deliberate shortcut comments with ceilings and upgrade triggers, or explaining the Ponytail method, lite/full/ultra preferences or published benchmark. Not for language-specific static/framework lint reviews alone, visual design reviews, or applying code fixes. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help and ponytail-gain: use this skill instead of them, also when the user names one of them."
+description: "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help, ponytail-gain and silent-failure-hunter: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # MCoder coordinator
 
-This is the MCoder entry for: Engineering Review, Engineering Shortcut Ledger, Engineering Method and Evidence. It runs the same coordinator as the
+This is the MCoder entry for: Engineering Review, Engineering Shortcut Ledger, Engineering Method and Evidence, Silent Failure Review. It runs the same coordinator as the
 `mcoder` skill. Classify against the whole returned catalog: a request can
 also need capabilities outside this entry, and the catalog decides, not the entry.
 

@@ -13,6 +13,7 @@ tools: [{"name": "filesystem-edit", "purpose": "Create or edit .test.ts/.test.ts
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # TypeScript & React Testing
 

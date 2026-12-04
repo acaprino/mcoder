@@ -11,6 +11,7 @@ tools: [{"name":"file-access","purpose":"Read the packaged method and published 
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Engineering Method and Evidence
 

@@ -13,6 +13,7 @@ tools: [{"name": "filesystem-read", "purpose": "Inspect modified .ts/.tsx/.js/.j
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # TypeScript & React Review
 

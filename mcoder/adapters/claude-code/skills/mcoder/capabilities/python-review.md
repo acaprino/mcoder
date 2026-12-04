@@ -12,6 +12,7 @@ tools: [{"name": "filesystem-read", "purpose": "Inspect Python source files, pyp
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Python Review
 

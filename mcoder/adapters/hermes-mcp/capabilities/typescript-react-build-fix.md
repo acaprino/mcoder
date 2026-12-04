@@ -12,6 +12,7 @@ tools: [{"name": "filesystem-edit", "purpose": "Apply minimal fixes to TSX/TS fi
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # TypeScript & React Build Resolver
 

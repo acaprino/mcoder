@@ -3,7 +3,7 @@ id: python-development
 role: python-engineering
 when: —
 after: []
-reads: ["python_review_report", "python_test_suite"]
+reads: ["python_review_report", "python_test_suite", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
 outputs: ["python_implementation"]
 checks: ["idiomatic_typed_code", "boundary_security_clean", "tooling_config_valid", "static_checks_run"]
 intent_checks: {"python.implement": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.refactor": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.tooling-setup": ["tooling_config_valid", "static_checks_run"]}
@@ -13,12 +13,15 @@ tools: [{"name": "filesystem-edit", "purpose": "Read and write Python modules, p
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Python Development
 
 Designs, implements, refactors, and configures idiomatic, typed, maintainable Python code.
 
 ## Behavior
+
+When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
 1. **Read context first:** inspect target files, `pyproject.toml`/`setup.py` (`requires-python`), and any earlier `python_review_report` or `python_test_suite` in `recorded_outputs`. Open only the sections needed:
    - When `python.implement` → `<package_root>/scripts/ecc/skills/python-patterns/SKILL.source.md` (patterns, typing, error handling, concurrency) plus `rules/python/{coding-style,patterns,security}.md` and `rules/common/{coding-style,patterns,security}.md`.

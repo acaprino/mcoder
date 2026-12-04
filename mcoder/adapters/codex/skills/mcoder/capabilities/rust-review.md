@@ -12,6 +12,7 @@ tools: [{"name": "filesystem-read", "purpose": "Inspect modified .rs files and C
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Rust Review
 

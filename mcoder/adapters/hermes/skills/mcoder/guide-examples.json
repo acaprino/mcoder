@@ -175,6 +175,56 @@
       "selections": [],
       "reason": "MCoder covers Python, TypeScript/React/Vite, and Rust specialists plus Ponytail review/audit/debt/guidance; Go language implementation is not in the catalog.",
       "questions": []
+    },
+    {
+      "title": "Review test gaps in an existing suite",
+      "task": "Which public outcomes could change without my existing pytest tests failing? Inspect the source and tests without running mutations.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "test-gap-analysis",
+          "intent": "test-gap.assess",
+          "reason": "Behavior-based assessment of an existing suite is separate from coverage metrics or writing a new suite."
+        }
+      ],
+      "reason": "Behavior-based assessment of an existing suite is separate from coverage metrics or writing a new suite.",
+      "questions": []
+    },
+    {
+      "title": "Review Redis connection pooling",
+      "task": "Review how our Redis client pools connections and decide whether pipelining these independent reads is appropriate.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "redis-engineering",
+          "intent": "data.redis",
+          "reason": "Connection and batching decisions belong to the Redis specialist."
+        }
+      ],
+      "reason": "Connection and batching decisions belong to the Redis specialist.",
+      "questions": []
+    },
+    {
+      "title": "Check the React API before implementation",
+      "task": "Check Context7 for the exact React 19 useActionState signature, then implement the typed form using the verified API.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "context7-docs",
+          "intent": "engineering.library-docs",
+          "reason": "The docs evidence supplies an API contract used by implementation."
+        },
+        {
+          "capability": "typescript-react-development",
+          "intent": "ts-react.implement",
+          "reason": "The docs evidence supplies an API contract used by implementation."
+        }
+      ],
+      "reason": "The docs evidence supplies an API contract used by implementation.",
+      "questions": []
     }
   ]
 }

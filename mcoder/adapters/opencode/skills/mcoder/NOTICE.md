@@ -1,4 +1,4 @@
-MCoder v0.1.1 — Aggregated NOTICE
+MCoder v0.2.0 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MCoder:
 
@@ -8,6 +8,25 @@ The following upstream works are adapted and merged into MCoder:
 
 - ponytail — MIT (see LICENSES/ponytail.txt)
   Copyright (c) 2026 DietrichGebert
+  Modified and merged into MCoder.
+
+- dotnet-test — MIT (see LICENSES/dotnet-test.txt)
+  Copyright (c) .NET Foundation and Contributors
+  Modified and merged into MCoder.
+
+- claude-review — Apache-2.0 (see LICENSES/claude-review.txt)
+  Modified and merged into MCoder.
+
+- supabase-postgres — MIT (see LICENSES/supabase-postgres.txt)
+  Copyright (c) 2026 Supabase
+  Modified and merged into MCoder.
+
+- redis — MIT (see LICENSES/redis.txt)
+  Copyright (c) 2026 Redis, Inc.
+  Modified and merged into MCoder.
+
+- context7 — MIT (see LICENSES/context7.txt)
+  Copyright (c) 2021 Upstash, Inc.
   Modified and merged into MCoder.
 
 Runtime Dependencies (Not Bundled):
@@ -34,3 +53,5 @@ Runtime Dependencies (Not Bundled):
   - cargo-llvm-cov (latest): MIT / Apache-2.0 (separate target project tool)
   - cargo-audit (latest): MIT / Apache-2.0 (separate target project tool)
   - cargo-deny (latest): MIT / Apache-2.0 (separate target project tool)
+  - ctx7 (0.13.1): MIT
+  - Node.js (>=22.13.0): MIT (separate runtime for the CLI)

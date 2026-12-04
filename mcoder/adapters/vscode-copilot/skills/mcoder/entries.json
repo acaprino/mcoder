@@ -59,11 +59,12 @@
     },
     {
       "name": "mcoder-ponytail",
-      "description": "Use when reviewing any code change or cross-stack diff for correctness, load and needless complexity, auditing a whole repository beyond the diff, listing deliberate shortcut comments with ceilings and upgrade triggers, or explaining the Ponytail method, lite/full/ultra preferences or published benchmark. Not for language-specific static/framework lint reviews alone, visual design reviews, or applying code fixes.",
+      "description": "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance.",
       "capabilities": [
         "engineering-review",
         "engineering-debt",
-        "engineering-guidance"
+        "engineering-guidance",
+        "silent-failure-review"
       ],
       "absorbs": [
         "ponytail",
@@ -71,7 +72,38 @@
         "ponytail-audit",
         "ponytail-debt",
         "ponytail-help",
-        "ponytail-gain"
+        "ponytail-gain",
+        "silent-failure-hunter"
+      ]
+    },
+    {
+      "name": "mcoder-test-quality",
+      "description": "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite. Covers multiple languages.",
+      "capabilities": [
+        "test-gap-analysis"
+      ],
+      "absorbs": [
+        "test-gap-analysis"
+      ]
+    },
+    {
+      "name": "mcoder-data",
+      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts.",
+      "capabilities": [
+        "postgres-engineering",
+        "redis-engineering"
+      ],
+      "absorbs": [
+        "supabase-postgres-best-practices",
+        "redis-core",
+        "redis-connections"
+      ]
+    },
+    {
+      "name": "mcoder-library-docs",
+      "description": "Use when exact version-specific developer docs, library API contracts, configuration, migration behavior or example code need to be verified with Context7.",
+      "capabilities": [
+        "context7-docs"
       ]
     }
   ]

@@ -3,7 +3,7 @@ id: rust-development
 role: rust-engineering
 when: —
 after: []
-reads: ["rust_review_report", "rust_test_suite", "rust_build_report"]
+reads: ["rust_review_report", "rust_test_suite", "rust_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
 outputs: ["rust_implementation"]
 checks: ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]
 intent_checks: {"rust.implement": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"], "rust.refactor": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]}
@@ -13,12 +13,15 @@ tools: [{"name": "filesystem-edit", "purpose": "Read and write Rust source files
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Rust Development
 
 Designs, implements, and refactors safe, idiomatic, performant Rust code with strict ownership, error handling, and minimal unsafe surface.
 
 ## Behavior
+
+When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
 1. **Read context & originals:** inspect `Cargo.toml` (edition, `rust-version`, dependencies), target modules, and any `rust_review_report`, `rust_test_suite`, or `rust_build_report` in `recorded_outputs`. Open only the needed sections:
    - When `rust.implement` → `<package_root>/scripts/ecc/skills/rust-patterns/SKILL.source.md` (ownership, `Result`/`?`, enums/traits, concurrency, crate layout) plus `rules/rust/{coding-style,patterns,security}.md` and `rules/common/{coding-style,patterns,security}.md`.

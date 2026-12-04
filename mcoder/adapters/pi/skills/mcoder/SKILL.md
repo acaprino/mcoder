@@ -1,6 +1,6 @@
 ---
 name: mcoder
-description: Use when work spans multiple MCoder areas (writing, refactoring, fixing builds for, testing, or reviewing Python, TypeScript/React/Vite, or Rust code, or running cross-stack reviews, whole-repo audits, shortcut ledgers, or Ponytail method/benchmark lookups) or fits no single mcoder-* skill. MCoder multi-area coordinator; for one area invoke that mcoder-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MCoder areas (Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance) or fits no single mcoder-* skill. MCoder multi-area coordinator; for one area invoke that mcoder-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MCoder coordinator

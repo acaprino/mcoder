@@ -3,7 +3,7 @@ id: typescript-react-development
 role: typescript-react-engineering
 when: —
 after: []
-reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report"]
+reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
 outputs: ["ts_react_implementation"]
 checks: ["types_and_hooks_sound", "ts_react_security_clean", "perf_hotspots_addressed", "vite_config_sound", "typecheck_and_lint_run"]
 intent_checks: {"ts-react.implement": ["types_and_hooks_sound", "ts_react_security_clean", "typecheck_and_lint_run"], "ts-react.performance": ["perf_hotspots_addressed", "types_and_hooks_sound", "typecheck_and_lint_run"], "ts-react.vite-config": ["vite_config_sound", "typecheck_and_lint_run"]}
@@ -13,12 +13,15 @@ tools: [{"name": "filesystem-edit", "purpose": "Read and edit TypeScript, JSX/TS
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # TypeScript, React & Vite Development
 
 Designs, implements, optimizes, and configures strict TypeScript, React 18/19 components/hooks, and Vite builds.
 
 ## Behavior
+
+When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
 1. **Read context & originals:** inspect target files, `package.json`, `tsconfig.json`, `vite.config.*`, any design-system constraints in the project, and prior `ts_react_review_report`, `ts_react_test_suite`, or `ts_react_build_report` in `recorded_outputs`. Open only the needed sections:
    - When `ts-react.implement` → `<package_root>/scripts/ecc/skills/coding-standards/SKILL.source.md`, `react-patterns/SKILL.source.md`, `rules/typescript/{coding-style,patterns,security}.md`, `rules/react/{coding-style,hooks,patterns,security}.md`, and `rules/common/{coding-style,patterns,security}.md`.

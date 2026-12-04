@@ -13,6 +13,7 @@ tools: [{"name": "filesystem-edit", "purpose": "Create or edit pytest test modul
 hooks: []
 conflicts: []
 ---
+<!-- Modified by Muro; see LICENSES and NOTICE.md. -->
 
 # Python Testing
 
