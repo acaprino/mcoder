@@ -7,4 +7,4 @@ on:
 permissions: { contents: write }
 jobs:
   store:
-    uses: acaprino/muro/.github/workflows/project-store.yml@muro-v1.1.1
+    uses: acaprino/muro/.github/workflows/project-store.yml@44cc250ac0b4e243bc02b847e257a799d057cdc4
