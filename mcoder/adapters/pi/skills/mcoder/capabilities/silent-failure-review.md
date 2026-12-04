@@ -33,5 +33,6 @@ Record silent_failure_report as JSON {"scope":"","findings":[{"location":"","sev
 
 ## Sources
 
-- Source: claude-review (anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7, Apache-2.0). Open <package_root>/scripts/claude-review/plugins/pr-review-toolkit/agents/silent-failure-hunter.md.
+- Source: claude-review (anthropics/claude-plugins-official@c80641376a68572b51532626e94bc895725495a3, Apache-2.0). Open <package_root>/scripts/claude-review/plugins/pr-review-toolkit/agents/silent-failure-hunter.md.
+- Upstream comparison, 2026-12-04 (e599fbce to c8064137). The agent file, the plugin's README and its license are byte-identical: the upstream commits change another plugin of the repository (security-guidance), whose new test file was read and excluded.
 - Changes for coexistence (ADR-0017): semantic routing replaces the Claude agent's invocation examples and automatic triggers. Logging names, Sentry/Statsig and constants/errorIds.ts describe the original project's conventions. Check the target repository for its equivalents before reporting a violation. Preserve the underlying logging, feedback, catch specificity, fallback and propagation standards.

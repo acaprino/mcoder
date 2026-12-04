@@ -3,7 +3,7 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.2.0",
+    "version": "0.2.2",
     "description": "Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance.",
     "replaces": [
       "python-patterns",
@@ -404,8 +404,11 @@
         "goal": "Import the Silent Failure Hunter review method. Keep the report and severity scheme, use the target repository's logging standards and let the coordinator select it."
       },
       "repo_url": "https://github.com/anthropics/claude-plugins-official.git",
-      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
-      "pin": "head"
+      "commit": "c80641376a68572b51532626e94bc895725495a3",
+      "pin": "head",
+      "excluded_paths": [
+        "plugins/security-guidance/tests/test_object_ids.py"
+      ]
     },
     {
       "id": "supabase-postgres",
