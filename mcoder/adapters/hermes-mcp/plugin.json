@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mcoder-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCoder: MCP servers of the unified plugin"
 }

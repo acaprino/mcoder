@@ -3,7 +3,7 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "description": "Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance.",
     "replaces": [
       "python-patterns",
@@ -405,7 +405,7 @@
       },
       "repo_url": "https://github.com/anthropics/claude-plugins-official.git",
       "commit": "c80641376a68572b51532626e94bc895725495a3",
-      "pin": "head",
+      "pin": "static",
       "excluded_paths": [
         "plugins/security-guidance/tests/test_object_ids.py"
       ]
@@ -443,7 +443,7 @@
       },
       "repo_url": "https://github.com/redis/agent-skills.git",
       "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
-      "pin": "head"
+      "pin": "static"
     },
     {
       "id": "context7",

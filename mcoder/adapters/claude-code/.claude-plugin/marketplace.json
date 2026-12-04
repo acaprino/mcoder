@@ -11,7 +11,7 @@
       "name": "mcoder",
       "source": "./",
       "description": "MCoder \u2014 unified multi-host coordinator plugin",
-      "version": "0.2.2"
+      "version": "0.2.3"
     }
   ]
 }
