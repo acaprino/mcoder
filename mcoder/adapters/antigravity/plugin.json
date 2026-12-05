@@ -1,0 +1,9 @@
+{
+  "name": "mcoder",
+  "displayName": "MCoder",
+  "version": "0.0.1",
+  "description": "MCoder — unified multi-host coordinator plugin",
+  "author": {
+    "name": "Muro contributors"
+  }
+}

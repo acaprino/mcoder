@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcoder-coordinator": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

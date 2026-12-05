@@ -1,0 +1,486 @@
+{
+  "plugin": {
+    "slug": "mcoder",
+    "name": "MCoder",
+    "command": "mcoder",
+    "version": "0.0.1",
+    "description": "Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance.",
+    "replaces": [
+      "python-patterns",
+      "python-testing",
+      "python-reviewer",
+      "python-review",
+      "coding-standards",
+      "react-patterns",
+      "react-testing",
+      "react-performance",
+      "vite-patterns",
+      "typescript-reviewer",
+      "react-reviewer",
+      "react-build-resolver",
+      "react-review",
+      "react-build",
+      "react-test",
+      "rust-patterns",
+      "rust-testing",
+      "rust-reviewer",
+      "rust-build-resolver",
+      "rust-review",
+      "rust-build",
+      "rust-test",
+      "ponytail",
+      "ponytail-review",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "test-gap-analysis",
+      "supabase-postgres-best-practices",
+      "redis-core",
+      "redis-connections",
+      "silent-failure-hunter"
+    ]
+  },
+  "stack": {
+    "detectors": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "id": "ecc",
+      "repo_url": "https://github.com/affaan-m/ecc",
+      "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "pin": "release",
+      "release": "v2.2.3",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Affaan Mustafa",
+      "selected_paths": [
+        "skills/python-patterns/SKILL.md",
+        "skills/python-testing/SKILL.md",
+        "agents/python-reviewer.md",
+        "commands/python-review.md",
+        "rules/python/coding-style.md",
+        "rules/python/patterns.md",
+        "rules/python/security.md",
+        "rules/python/testing.md",
+        "rules/python/hooks.md",
+        "skills/coding-standards/SKILL.md",
+        "skills/react-patterns/SKILL.md",
+        "skills/react-testing/SKILL.md",
+        "skills/react-performance/SKILL.md",
+        "skills/vite-patterns/SKILL.md",
+        "agents/typescript-reviewer.md",
+        "agents/react-reviewer.md",
+        "agents/react-build-resolver.md",
+        "commands/react-review.md",
+        "commands/react-build.md",
+        "commands/react-test.md",
+        "rules/typescript/coding-style.md",
+        "rules/typescript/patterns.md",
+        "rules/typescript/security.md",
+        "rules/typescript/testing.md",
+        "rules/typescript/hooks.md",
+        "rules/react/coding-style.md",
+        "rules/react/hooks.md",
+        "rules/react/patterns.md",
+        "rules/react/security.md",
+        "rules/react/testing.md",
+        "skills/rust-patterns/SKILL.md",
+        "skills/rust-testing/SKILL.md",
+        "agents/rust-reviewer.md",
+        "agents/rust-build-resolver.md",
+        "commands/rust-review.md",
+        "commands/rust-build.md",
+        "commands/rust-test.md",
+        "rules/rust/coding-style.md",
+        "rules/rust/patterns.md",
+        "rules/rust/security.md",
+        "rules/rust/testing.md",
+        "rules/rust/hooks.md",
+        "rules/common/coding-style.md",
+        "rules/common/patterns.md",
+        "rules/common/security.md",
+        "rules/common/testing.md"
+      ],
+      "intake_only_paths": [
+        "rules/python/hooks.md",
+        "rules/typescript/hooks.md",
+        "rules/rust/hooks.md"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".gitignore",
+            "README.md",
+            "package.json",
+            "pyproject.toml",
+            "src",
+            "tests",
+            "hooks"
+          ],
+          "reason": "Coincidental repository-root matches: the selected docs mention these names only as illustrative paths in a target user project (or, for hooks/, explicitly disclaim ECC's runtime hooks directory), not ECC's own files or test suite."
+        },
+        {
+          "paths": [
+            "rules/common/hooks.md"
+          ],
+          "reason": "Referenced by rules/python/hooks.md, rules/typescript/hooks.md, and rules/rust/hooks.md, but covers Claude-Code-specific harness setup (~/.claude.json, TodoWrite, auto-accept flags) outside MCoder's language-specialist scope; MCoder registers no hooks from it."
+        },
+        {
+          "paths": [
+            "rules/common/agents.md",
+            "rules/common/code-review.md",
+            "rules/common/development-workflow.md",
+            "rules/common/git-workflow.md",
+            "rules/common/performance.md"
+          ],
+          "reason": "Unselected files under rules/common/ triggered only by a coincidental 'common/' folder match in rules/rust/testing.md (tests/common/mod.rs); the selected language rules extend only coding-style.md, patterns.md, security.md, and testing.md."
+        },
+        {
+          "paths": [
+            "rules/react-native",
+            "skills/angular-developer",
+            "skills/nextjs-turbopack"
+          ],
+          "reason": "Mentioned only as out-of-scope pointers or framework comparisons in React docs; React Native, Angular, and Next.js Turbopack are outside MCoder's current TypeScript/React/Vite specialist scope."
+        },
+        {
+          "paths": [
+            "skills/e2e-testing"
+          ],
+          "reason": "Playwright/Cypress end-to-end testing is a separate specialist track deferred from MCoder 0.0.1 by owner scope selection (TypeScript/React/Vite and Rust only)."
+        },
+        {
+          "paths": [
+            "skills/accessibility",
+            "skills/frontend-patterns",
+            "skills/tdd-workflow"
+          ],
+          "reason": "Read and intentionally left out of MCoder 0.0.1: skills/accessibility covers cross-platform WCAG Web/iOS/Android UI audits (React-specific a11y rules are already in react-patterns, react-testing, and react-reviewer); skills/frontend-patterns duplicates React patterns with CSS class styling conventions; skills/tdd-workflow is a generic git-checkpoint TDD process already covered per language in python-testing, typescript-react-testing, and rust-testing."
+        }
+      ],
+      "excluded_paths": [],
+      "runtime_deps": [
+        {
+          "name": "pytest",
+          "version": ">=7.4.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "pytest-cov",
+          "version": ">=4.1.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "pytest-asyncio",
+          "version": "latest",
+          "license": "Apache-2.0 (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "ruff",
+          "version": ">=0.1.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "mypy",
+          "version": ">=1.5.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "black",
+          "version": ">=23.0.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "isort",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "pylint",
+          "version": "latest",
+          "license": "GPL-2.0 (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "bandit",
+          "version": "latest",
+          "license": "Apache-2.0 (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "pip-audit",
+          "version": "latest",
+          "license": "Apache-2.0 (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "safety",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "typescript",
+          "version": ">=5.0",
+          "license": "Apache-2.0 (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "eslint",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "prettier",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "vite",
+          "version": ">=5.0",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "vitest",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "@testing-library/react",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "@testing-library/user-event",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "msw",
+          "version": "latest",
+          "license": "MIT (separate target project dependency)",
+          "bundled": false
+        },
+        {
+          "name": "rust-toolchain (cargo, clippy, rustfmt)",
+          "version": "stable",
+          "license": "MIT / Apache-2.0 (separate target project toolchain)",
+          "bundled": false
+        },
+        {
+          "name": "cargo-llvm-cov",
+          "version": "latest",
+          "license": "MIT / Apache-2.0 (separate target project tool)",
+          "bundled": false
+        },
+        {
+          "name": "cargo-audit",
+          "version": "latest",
+          "license": "MIT / Apache-2.0 (separate target project tool)",
+          "bundled": false
+        },
+        {
+          "name": "cargo-deny",
+          "version": "latest",
+          "license": "MIT / Apache-2.0 (separate target project tool)",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Absorb ECC's Python, TypeScript/React/Vite, and Rust specialist skills, rules, agents, and commands (development/patterns, testing/TDD, build resolution, and code review) into MCoder's on-demand programming specialist catalog."
+      }
+    },
+    {
+      "id": "ponytail",
+      "repo_url": "https://github.com/DietrichGebert/ponytail.git",
+      "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+      "pin": "release",
+      "release": "v5.3.3",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 DietrichGebert",
+      "selected_paths": [
+        ".agents/rules/ponytail.md",
+        "skills/ponytail/SKILL.md",
+        "skills/ponytail-review/SKILL.md",
+        "skills/ponytail-audit/SKILL.md",
+        "skills/ponytail-debt/SKILL.md",
+        "skills/ponytail-gain/SKILL.md",
+        "skills/ponytail-help/SKILL.md",
+        "benchmarks/results/2026-10-07-agentic.md"
+      ],
+      "excluded_paths": [
+        "hooks/**",
+        ".claude-plugin/**",
+        ".codex-plugin/**",
+        ".opencode/**",
+        "pi-extension/**",
+        "__init__.py",
+        "plugin.yaml",
+        "plugin.json",
+        "package.json",
+        "scripts/**",
+        ".cursor/**",
+        ".github/**",
+        ".openclaw/**",
+        "assets/**",
+        "i18n/**",
+        "tests/**",
+        "benchmarks/agentic/**",
+        "benchmarks/arms/**",
+        ".agents/plugins/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".gitignore"
+          ],
+          "reason": "A coincidence of name: ponytail-debt names the .gitignore files of the user's project."
+        },
+        {
+          "paths": [
+            "benchmarks/agentic/README.md",
+            "benchmarks/agentic/complete.py"
+          ],
+          "reason": "The harness and the judge script that produced the benchmark. The package cites the published result file (engineering-guidance opens it for the figures) and does not rerun the benchmark."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Owner decision of 2026-12-01: move Ponytail v5.3.3 (working method, change review, whole-repo audit, shortcut ledger, help, and published benchmark) from MPilot into MCoder so code discipline and review live with the programming specialists. Carry .agents/rules/ponytail.md in its own words as permanent session policy scoped to code work with sibling-plugin coexistence lines recorded in delivery.json; enrich MCoder's language development capabilities with skills/ponytail/SKILL.md; expose engineering-review, engineering-debt, and engineering-guidance on demand; leave original slash routing, plugin installation, mode persistence, hooks, and UI/telemetry infrastructure outside the curated selection."
+      },
+      "intake_only_paths": [
+        ".agents/rules/ponytail.md"
+      ]
+    },
+    {
+      "id": "dotnet-test",
+      "license": "MIT",
+      "copyright": "Copyright (c) .NET Foundation and Contributors",
+      "selected_paths": [
+        "plugins/dotnet-test/skills/test-gap-analysis/**",
+        "plugins/dotnet-test/skills/test-analysis-extensions/**"
+      ],
+      "intake": {
+        "goal": "Import existing-suite test gap analysis, including its per-test contract, mutation catalog and framework reference kit. Direct new test suites to MCoder's language test authors."
+      },
+      "repo_url": "https://github.com/dotnet/skills.git",
+      "commit": "399a0f3a87aef59b5ded28454fc600dfbdb533c9",
+      "pin": "static",
+      "omissions": [
+        {
+          "paths": [
+            "tests/**"
+          ],
+          "reason": "The Rust extension names tests/ as the integration-test directory of the target Cargo project. The upstream repository tests, evals and fixtures are unrelated to the selected method at runtime."
+        }
+      ]
+    },
+    {
+      "id": "claude-review",
+      "license": "Apache-2.0",
+      "license_path": "plugins/pr-review-toolkit/LICENSE",
+      "selected_paths": [
+        "plugins/pr-review-toolkit/agents/silent-failure-hunter.md",
+        "plugins/pr-review-toolkit/README.md"
+      ],
+      "intake_only_paths": [
+        "plugins/pr-review-toolkit/README.md"
+      ],
+      "intake": {
+        "goal": "Import the Silent Failure Hunter review method. Keep the report and severity scheme, use the target repository's logging standards and let the coordinator select it."
+      },
+      "repo_url": "https://github.com/anthropics/claude-plugins-official.git",
+      "commit": "c80641376a68572b51532626e94bc895725495a3",
+      "pin": "static",
+      "excluded_paths": [
+        "plugins/security-guidance/tests/test_object_ids.py"
+      ]
+    },
+    {
+      "id": "supabase-postgres",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Supabase",
+      "selected_paths": [
+        "skills/supabase-postgres-best-practices/SKILL.md",
+        "skills/supabase-postgres-best-practices/references/**"
+      ],
+      "intake_only_paths": [
+        "skills/supabase-postgres-best-practices/references/_contributing.md",
+        "skills/supabase-postgres-best-practices/references/_template.md"
+      ],
+      "intake": {
+        "goal": "Import PostgreSQL schema, SQL, query performance, concurrency, connections, security and RLS guidance with its rule references."
+      },
+      "repo_url": "https://github.com/supabase/agent-skills.git",
+      "commit": "1207767388a0ffb55f21fb4e6988fee96942431d",
+      "pin": "release",
+      "release": "supabase-postgres-best-practices-v1.6.0"
+    },
+    {
+      "id": "redis",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Redis, Inc.",
+      "selected_paths": [
+        "skills/redis-core/**",
+        "skills/redis-connections/**"
+      ],
+      "intake": {
+        "goal": "Import redis-core and redis-connections, including all references, for Redis data modeling and client configuration."
+      },
+      "repo_url": "https://github.com/redis/agent-skills.git",
+      "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+      "pin": "static"
+    },
+    {
+      "id": "context7",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2021 Upstash, Inc.",
+      "selected_paths": [
+        "skills/context7-mcp/SKILL.md",
+        "skills/find-docs/SKILL.md"
+      ],
+      "runtime_deps": [
+        {
+          "name": "ctx7",
+          "version": "0.13.1",
+          "license": "MIT",
+          "bundled": false
+        },
+        {
+          "name": "Node.js",
+          "version": ">=22.13.0",
+          "license": "MIT (separate runtime for the CLI)",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Use the official Context7 MCP when already configured, or the upstream find-docs CLI on demand. Keep version selection and useful citations portable across supported hosts."
+      },
+      "repo_url": "https://github.com/upstash/context7.git",
+      "commit": "87db9cee348f295c711a792586430bc3861e228d",
+      "pin": "static",
+      "omissions": [
+        {
+          "paths": [
+            "package.json"
+          ],
+          "reason": "The source uses package.json as an example of a dependency version in the target project. The Context7 monorepo root package manifest is not needed to run the published CLI or connected MCP tools."
+        }
+      ]
+    }
+  ]
+}

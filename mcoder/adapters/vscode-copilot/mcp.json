@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mcoder-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/mcoder/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}
