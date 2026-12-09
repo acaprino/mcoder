@@ -11,7 +11,7 @@
       "name": "mcoder",
       "source": "./mcoder/adapters/claude-code",
       "description": "MCoder \u2014 unified multi-host coordinator plugin",
-      "version": "0.0.3"
+      "version": "0.0.4"
     }
   ]
 }

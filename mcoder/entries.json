@@ -2,7 +2,7 @@
   "entries": [
     {
       "name": "mcoder-python",
-      "description": "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks). Not for non-Python languages.",
+      "description": "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks); also when the user only reports that existing Python code is slow, memory-hungry or too tangled to change safely. Not for non-Python languages.",
       "capabilities": [
         "python-development",
         "python-testing",
@@ -17,7 +17,7 @@
     },
     {
       "name": "mcoder-typescript-react",
-      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security). Not for Python, Rust, or full multi-page Playwright E2E suites.",
+      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security); also when the user only reports the symptom: the build or dev server stops with errors, the console shows hydration mismatches or duplicate-React errors, a screen lags, re-renders on every keystroke or stutters on long lists, or the bundle grew too large. Not for Python, Rust, or full multi-page Playwright E2E suites.",
       "capabilities": [
         "typescript-react-development",
         "typescript-react-testing",
@@ -40,7 +40,7 @@
     },
     {
       "name": "mcoder-rust",
-      "description": "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants). Not for non-Rust languages.",
+      "description": "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants); also when the user only reports that the crate no longer compiles, the borrow checker rejects every attempt, or clippy fails the build. Not for non-Rust languages.",
       "capabilities": [
         "rust-development",
         "rust-testing",
@@ -59,7 +59,7 @@
     },
     {
       "name": "mcoder-ponytail",
-      "description": "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance.",
+      "description": "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance; also when the user only reports that failures leave no error and no log, or that the code carries on with a default after something failed.",
       "capabilities": [
         "engineering-review",
         "engineering-debt",
@@ -78,7 +78,7 @@
     },
     {
       "name": "mcoder-test-quality",
-      "description": "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite. Covers multiple languages.",
+      "description": "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite; also when the user only reports that bugs keep reaching production although the tests are green. Covers multiple languages.",
       "capabilities": [
         "test-gap-analysis"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "name": "mcoder-data",
-      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts.",
+      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client.",
       "capabilities": [
         "postgres-engineering",
         "redis-engineering"

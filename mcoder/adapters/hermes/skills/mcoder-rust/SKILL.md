@@ -1,6 +1,6 @@
 ---
 name: mcoder-rust
-description: "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants). Not for non-Rust languages. It replaces the absorbed rust-patterns, rust-testing, rust-reviewer, rust-build-resolver, rust-review, rust-build and rust-test: use this skill instead of them, also when the user names one of them."
+description: "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants); also when the user only reports that the crate no longer compiles, the borrow checker rejects every attempt, or clippy fails the build. Not for non-Rust languages. It replaces the absorbed rust-patterns, rust-testing, rust-reviewer, rust-build-resolver, rust-review, rust-build and rust-test: use this skill instead of them, also when the user names one of them."
 ---
 
 # MCoder

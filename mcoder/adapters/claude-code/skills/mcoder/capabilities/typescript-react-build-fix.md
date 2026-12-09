@@ -7,7 +7,7 @@ reads: ["ts_react_implementation", "ts_react_test_suite", "ts_react_review_repor
 outputs: ["ts_react_build_report"]
 checks: ["surgical_build_fixes", "build_reverified"]
 check_conditions: {"build_reverified": "The workspace permits running local build and typecheck commands."}
-intents: [{"id": "ts-react.build-fix", "description": "Diagnose and surgically fix failing React, JSX/TSX, TypeScript, Vite, webpack, Next.js, CRA, Parcel, esbuild, Rsbuild, or Bun builds, dependency/duplicate-React errors, RSC boundary failures, and hydration mismatches.", "excludes": ["Implementing new features or broad refactoring.", "Read-only code review without fixing build failures.", "Writing new test suites.", "Non-JS/TS builds."]}]
+intents: [{"id": "ts-react.build-fix", "description": "Diagnose and surgically fix failing React, JSX/TSX, TypeScript, Vite, webpack, Next.js, CRA, Parcel, esbuild, Rsbuild, or Bun builds, dependency/duplicate-React errors, RSC boundary failures, and hydration mismatches. Starts also from the symptom: the build or dev server stops with errors, or the page logs hydration mismatches or duplicate-React errors.", "excludes": ["Implementing new features or broad refactoring.", "Read-only code review without fixing build failures.", "Writing new test suites.", "Non-JS/TS builds."]}]
 tools: [{"name": "filesystem-edit", "purpose": "Apply minimal fixes to TSX/TS files, tsconfig.json, package.json, and bundler configuration.", "required": true}, {"name": "shell-exec", "purpose": "Run project build, non-emitting typecheck (npx --no-install tsc --noEmit), npm ls react, and tests when permitted.", "required": false}]
 hooks: []
 conflicts: []

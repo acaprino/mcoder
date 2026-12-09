@@ -1,6 +1,6 @@
 ---
 name: mcoder-data
-description: "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts. It replaces the absorbed supabase-postgres-best-practices, redis-core and redis-connections: use this skill instead of them, also when the user names one of them."
+description: "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client. It replaces the absorbed supabase-postgres-best-practices, redis-core and redis-connections: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---

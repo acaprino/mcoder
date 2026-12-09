@@ -1,6 +1,6 @@
 {
   "name": "mcoder",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "MCoder \u2014 unified multi-host coordinator plugin",
   "skills": "./skills/"
 }

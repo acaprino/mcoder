@@ -1,6 +1,6 @@
 ---
 name: mcoder-ponytail
-description: "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help, ponytail-gain and silent-failure-hunter: use this skill instead of them, also when the user names one of them."
+description: "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance; also when the user only reports that failures leave no error and no log, or that the code carries on with a default after something failed. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help, ponytail-gain and silent-failure-hunter: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---

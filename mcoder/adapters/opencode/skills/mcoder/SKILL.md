@@ -1,6 +1,6 @@
 ---
 name: mcoder
-description: Use when work spans multiple MCoder areas (Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance) or fits no single mcoder-* skill. MCoder multi-area coordinator; for one area invoke that mcoder-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MCoder areas (Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance. Use also when the user only reports the symptom in one of these stacks; a React or Vite build that fails or a page logging hydration mismatches, a React screen that lags or a bundle that grew, a Rust crate that no longer compiles, Python that is slow or too tangled to change, PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, Redis calls that time out or block, failures that leave no error and no log, or bugs that reach production although the tests are green) or fits no single mcoder-* skill. MCoder multi-area coordinator; for one area invoke that mcoder-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MCoder

@@ -1,6 +1,6 @@
 ---
 name: mcoder-test-quality
-description: "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite. Covers multiple languages. It replaces the absorbed test-gap-analysis: use this skill instead of them, also when the user names one of them."
+description: "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite; also when the user only reports that bugs keep reaching production although the tests are green. Covers multiple languages. It replaces the absorbed test-gap-analysis: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---

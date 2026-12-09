@@ -1,4 +1,4 @@
-MCoder v0.0.3 — Aggregated NOTICE
+MCoder v0.0.4 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MCoder:
 

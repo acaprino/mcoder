@@ -1,6 +1,6 @@
 ---
 name: mcoder-rust
-description: "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants). Not for non-Rust languages. It replaces the absorbed rust-patterns, rust-testing, rust-reviewer, rust-build-resolver, rust-review, rust-build and rust-test: use this skill instead of them, also when the user names one of them."
+description: "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants); also when the user only reports that the crate no longer compiles, the borrow checker rejects every attempt, or clippy fails the build. Not for non-Rust languages. It replaces the absorbed rust-patterns, rust-testing, rust-reviewer, rust-build-resolver, rust-review, rust-build and rust-test: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---

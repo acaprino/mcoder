@@ -7,7 +7,7 @@ reads: ["rust_implementation", "rust_test_suite", "rust_review_report"]
 outputs: ["rust_build_report"]
 checks: ["surgical_rust_fixes", "cargo_build_reverified"]
 check_conditions: {"cargo_build_reverified": "The workspace permits running local cargo commands."}
-intents: [{"id": "rust.build-fix", "description": "Diagnose and surgically resolve Rust compilation errors, borrow-checker and lifetime errors, trait mismatches, async Send errors, Cargo.toml dependency/feature/workspace/edition/MSRV failures, and cargo clippy warnings.", "excludes": ["Implementing new Rust features or broad architectural refactoring.", "Read-only Rust code review without modifying code.", "Writing new Rust test suites.", "Non-Rust builds."]}]
+intents: [{"id": "rust.build-fix", "description": "Diagnose and surgically resolve Rust compilation errors, borrow-checker and lifetime errors, trait mismatches, async Send errors, Cargo.toml dependency/feature/workspace/edition/MSRV failures, and cargo clippy warnings. Starts also from the symptom: the crate no longer compiles or clippy fails the build.", "excludes": ["Implementing new Rust features or broad architectural refactoring.", "Read-only Rust code review without modifying code.", "Writing new Rust test suites.", "Non-Rust builds."]}]
 tools: [{"name": "filesystem-edit", "purpose": "Apply minimal, surgical edits to .rs files and Cargo.toml to fix compilation and clippy errors.", "required": true}, {"name": "shell-exec", "purpose": "Run cargo check, cargo clippy -- -D warnings, cargo fmt --check, cargo tree, and cargo test when permitted.", "required": false}]
 hooks: []
 conflicts: []

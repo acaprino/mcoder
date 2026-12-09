@@ -1,6 +1,6 @@
 ---
 name: mcoder-python
-description: "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks). Not for non-Python languages. It replaces the absorbed python-patterns, python-testing, python-reviewer and python-review: use this skill instead of them, also when the user names one of them."
+description: "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks); also when the user only reports that existing Python code is slow, memory-hungry or too tangled to change safely. Not for non-Python languages. It replaces the absorbed python-patterns, python-testing, python-reviewer and python-review: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
