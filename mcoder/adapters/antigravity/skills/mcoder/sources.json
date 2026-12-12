@@ -3,8 +3,8 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.0.4",
-    "description": "Use for Python, TypeScript/React/Vite and Rust development, testing, build fixes and reviews, test gap analysis, error-handling review, PostgreSQL, Redis, versioned library docs, or Ponytail reviews, audits, shortcut ledgers and guidance. Use also when the user only reports the symptom in one of these stacks: a React or Vite build that fails or a page logging hydration mismatches, a React screen that lags or a bundle that grew, a Rust crate that no longer compiles, Python that is slow or too tangled to change, PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, Redis calls that time out or block, failures that leave no error and no log, or bugs that reach production although the tests are green.",
+    "version": "0.0.7",
+    "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite or Rust. Covers PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr.",
     "replaces": [
       "python-patterns",
       "python-testing",
@@ -38,7 +38,8 @@
       "supabase-postgres-best-practices",
       "redis-core",
       "redis-connections",
-      "silent-failure-hunter"
+      "silent-failure-hunter",
+      "ponytail-task-to-pr"
     ]
   },
   "stack": {
@@ -307,9 +308,9 @@
     {
       "id": "ponytail",
       "repo_url": "https://github.com/DietrichGebert/ponytail.git",
-      "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
       "pin": "release",
-      "release": "v5.3.3",
+      "release": "v5.4.0",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 DietrichGebert",
       "selected_paths": [
@@ -320,7 +321,8 @@
         "skills/ponytail-debt/SKILL.md",
         "skills/ponytail-gain/SKILL.md",
         "skills/ponytail-help/SKILL.md",
-        "benchmarks/results/2026-10-07-agentic.md"
+        "benchmarks/results/2026-10-07-agentic.md",
+        "skills/ponytail-task-to-pr/SKILL.md"
       ],
       "excluded_paths": [
         "hooks/**",
@@ -360,7 +362,7 @@
       ],
       "runtime_deps": [],
       "intake": {
-        "goal": "Owner decision of 2026-12-01: move Ponytail v5.3.3 (working method, change review, whole-repo audit, shortcut ledger, help, and published benchmark) from MPilot into MCoder so code discipline and review live with the programming specialists. Carry .agents/rules/ponytail.md in its own words as permanent session policy scoped to code work with sibling-plugin coexistence lines recorded in delivery.json; enrich MCoder's language development capabilities with skills/ponytail/SKILL.md; expose engineering-review, engineering-debt, and engineering-guidance on demand; leave original slash routing, plugin installation, mode persistence, hooks, and UI/telemetry infrastructure outside the curated selection."
+        "goal": "Owner decision of 2026-12-01: move Ponytail v5.3.3 (working method, change review, whole-repo audit, shortcut ledger, help, and published benchmark) from MPilot into MCoder so code discipline and review live with the programming specialists. Carry .agents/rules/ponytail.md in its own words as permanent session policy scoped to code work with sibling-plugin coexistence lines recorded in delivery.json; enrich MCoder's language development capabilities with skills/ponytail/SKILL.md; expose engineering-review, engineering-debt, and engineering-guidance on demand; leave original slash routing, plugin installation, mode persistence, hooks, and UI/telemetry infrastructure outside the curated selection. For v5.4.0, keep the task-to-PR method behind the explicit named request and user approval, with no automatic PR or merge."
       },
       "intake_only_paths": [
         ".agents/rules/ponytail.md"

@@ -65,7 +65,7 @@ Return `code_review_findings` as JSON `{"scope": "...", "verdict": "...", "findi
 
 ## Sources
 
-- Source: ponytail (DietrichGebert/ponytail@7801d061243d7b753bad0e0b3c057cd250b11755, release v5.3.3, MIT) — `skills/ponytail-review/SKILL.md` and `skills/ponytail-audit/SKILL.md`, packaged as `<package_root>/scripts/ponytail/skills/ponytail-review/SKILL.source.md` and `<package_root>/scripts/ponytail/skills/ponytail-audit/SKILL.source.md`.
+- Source: ponytail (DietrichGebert/ponytail@4b36f09c2754e7663f93afe1ee8b79b684e59356, release v5.4.0, MIT) — `skills/ponytail-review/SKILL.md` and `skills/ponytail-audit/SKILL.md`, packaged as `<package_root>/scripts/ponytail/skills/ponytail-review/SKILL.source.md` and `<package_root>/scripts/ponytail/skills/ponytail-audit/SKILL.source.md`.
 - AI mapping: ponytail-review → engineering.change-review; ponytail-audit → engineering.codebase-audit. One report responsibility preserves two scopes; source names alone did not decide the merge.
 - Changes for coexistence (ADR-0017):
   - The trigger phrases, `/ponytail-review`, and `/ponytail-audit` are not carried: the coordinator classifies by meaning.

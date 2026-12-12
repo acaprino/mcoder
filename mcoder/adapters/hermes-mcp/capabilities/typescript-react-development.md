@@ -3,7 +3,7 @@ id: typescript-react-development
 role: typescript-react-engineering
 when: —
 after: []
-reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
+reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report"]
 outputs: ["ts_react_implementation"]
 checks: ["types_and_hooks_sound", "ts_react_security_clean", "perf_hotspots_addressed", "vite_config_sound", "typecheck_and_lint_run"]
 intent_checks: {"ts-react.implement": ["types_and_hooks_sound", "ts_react_security_clean", "typecheck_and_lint_run"], "ts-react.performance": ["perf_hotspots_addressed", "types_and_hooks_sound", "typecheck_and_lint_run"], "ts-react.vite-config": ["vite_config_sound", "typecheck_and_lint_run"]}
@@ -20,6 +20,8 @@ conflicts: []
 Designs, implements, optimizes, and configures strict TypeScript, React 18/19 components/hooks, and Vite builds.
 
 ## Behavior
+
+For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
 When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
@@ -47,7 +49,7 @@ Return `ts_react_implementation` as JSON `{"files_changed": ["..."], "decisions"
 
 ## Sources
 
-- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/coding-standards/SKILL.md`, `skills/react-patterns/SKILL.md`, `skills/react-performance/SKILL.md` (adapted from Vercel Labs `react-best-practices` v1.0.0, MIT, copyright Vercel Engineering), `skills/vite-patterns/SKILL.md`, `rules/typescript/{coding-style,patterns,security}.md`, `rules/react/{coding-style,hooks,patterns,security}.md`, `rules/common/{coding-style,patterns,security}.md`, and the prettier/`tsc`/`console.log` guidance of `rules/typescript/hooks.md` (intake-only); enriched by ponytail (`DietrichGebert/ponytail@7801d061`, release `v5.3.3`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
+- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/coding-standards/SKILL.md`, `skills/react-patterns/SKILL.md`, `skills/react-performance/SKILL.md` (adapted from Vercel Labs `react-best-practices` v1.0.0, MIT, copyright Vercel Engineering), `skills/vite-patterns/SKILL.md`, `rules/typescript/{coding-style,patterns,security}.md`, `rules/react/{coding-style,hooks,patterns,security}.md`, `rules/common/{coding-style,patterns,security}.md`, and the prettier/`tsc`/`console.log` guidance of `rules/typescript/hooks.md` (intake-only); enriched by ponytail (`DietrichGebert/ponytail@4b36f09c`, release `v5.4.0`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
 - Intents mapped: `ts-react.implement`, `ts-react.performance`, `ts-react.vite-config`.
 - Coexistence (ADR-0017): dropped Claude-only `~/.claude/settings.json` hook wiring from `rules/typescript/hooks.md` and `security-reviewer` delegation from `rules/typescript/security.md`/`rules/react/security.md`; `rules/react/hooks.md` is packaged because it specifies React Hooks rules, not harness hooks; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected).
 - Relations: complementary with `typescript-react-testing` (bidirectional via `reads`), `typescript-react-build-fix` (bidirectional via `reads`), and `typescript-react-review` (bidirectional via `reads`); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers; beside `python-*` and `rust-*` (distinct language tracks).

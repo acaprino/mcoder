@@ -23,6 +23,7 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 | postgres-engineering | postgres-specialist | — | — | postgres_changes_or_findings | data.postgres |
 | redis-engineering | redis-specialist | — | — | redis_changes_or_findings | data.redis |
 | context7-docs | library-documentation | — | — | library_documentation | engineering.library-docs |
+| task-to-pr | task-to-pr | — | — | pr_review_result | engineering.task-to-pr |
 
 ## Harmonization record
 

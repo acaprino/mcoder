@@ -225,6 +225,36 @@
       ],
       "reason": "The docs evidence supplies an API contract used by implementation.",
       "questions": []
+    },
+    {
+      "title": "Due test, due giudizi",
+      "task": "Assess only test_totals_rounding and test_empty_cart in the attached tests and production code. Give each a read-only verdict. Do not edit or run anything.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "test-gap-analysis",
+          "intent": "test-gap.per-test",
+          "reason": "La richiesta delimita i singoli test e vieta le modifiche."
+        }
+      ],
+      "reason": "La richiesta delimita i singoli test e vieta le modifiche.",
+      "questions": []
+    },
+    {
+      "title": "Request an approval-gated PR workflow",
+      "task": "/ponytail-task-to-pr Riprendi la PR #44 e mostrami il piano prima di pubblicare.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "task-to-pr",
+          "intent": "engineering.task-to-pr",
+          "reason": "Named request, still awaiting external action approval."
+        }
+      ],
+      "reason": "Named request, still awaiting external action approval.",
+      "questions": []
     }
   ]
 }

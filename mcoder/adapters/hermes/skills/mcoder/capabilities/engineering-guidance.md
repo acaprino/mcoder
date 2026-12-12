@@ -23,6 +23,8 @@ The packaged originals are the full version: where this body differs, the origin
 
 ## Behavior
 
+Questions about /ponytail-task-to-pr are informational. Explain its invocation, approval, round limit and open PR from `<package_root>/scripts/ponytail/skills/ponytail-task-to-pr/SKILL.source.md` sections 1, 4d and 5. Do not run a PR workflow here.
+
 When `engineering.working-guidance`:
 
 1. For an overview, open `<package_root>/scripts/ponytail/skills/ponytail-help/SKILL.source.md` and show its `## Levels` and `## Skills` tables with their "What change" and "What it does" columns and its `## More` link. Replace each "Trigger" cell with how the method is reached here: the working method through MCoder's permanent policy and language development capabilities (`python-development`, `typescript-react-development`, `rust-development`), review and audit through `engineering-review`, the shortcut ledger through `engineering-debt`, the scoreboard and this card through `engineering-guidance`.
@@ -56,7 +58,7 @@ Return `engineering_guidance` as JSON `{"intent": "working-guidance|benchmark-ev
 
 ## Sources
 
-- Source: ponytail (DietrichGebert/ponytail@7801d061243d7b753bad0e0b3c057cd250b11755, release v5.3.3, MIT) — `skills/ponytail-help/SKILL.md`, `skills/ponytail-gain/SKILL.md`, `skills/ponytail/SKILL.md`, and `benchmarks/results/2026-10-07-agentic.md`, all packaged under `<package_root>/scripts/ponytail/` (each `SKILL.md` as `SKILL.source.md`).
+- Source: ponytail (DietrichGebert/ponytail@4b36f09c2754e7663f93afe1ee8b79b684e59356, release v5.4.0, MIT) — `skills/ponytail-help/SKILL.md`, `skills/ponytail-gain/SKILL.md`, `skills/ponytail/SKILL.md`, and `benchmarks/results/2026-10-07-agentic.md`, all packaged under `<package_root>/scripts/ponytail/` (each `SKILL.md` as `SKILL.source.md`).
 - AI mapping: ponytail-help and requested level meanings → engineering.working-guidance; ponytail-gain and its benchmark reference → engineering.benchmark-evidence. Core behavior also becomes MCoder's permanent code-change guidance and enriches MCoder's language development capabilities; the original controller does not.
 - Changes for coexistence (ADR-0017):
   - The trigger phrases, `/ponytail-help`, `/ponytail-gain`, the "Trigger" column of both help tables, and the Codex `$ponytail:` forms are replaced by the MCoder capability that does the work: slash and phrase activation competes with the coordinator, and the package registers no source command.

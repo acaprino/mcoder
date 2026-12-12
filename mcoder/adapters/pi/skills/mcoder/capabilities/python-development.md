@@ -3,7 +3,7 @@ id: python-development
 role: python-engineering
 when: —
 after: []
-reads: ["python_review_report", "python_test_suite", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
+reads: ["python_review_report", "python_test_suite", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report"]
 outputs: ["python_implementation"]
 checks: ["idiomatic_typed_code", "boundary_security_clean", "tooling_config_valid", "static_checks_run"]
 intent_checks: {"python.implement": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.refactor": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.tooling-setup": ["tooling_config_valid", "static_checks_run"]}
@@ -20,6 +20,8 @@ conflicts: []
 Designs, implements, refactors, and configures idiomatic, typed, maintainable Python code.
 
 ## Behavior
+
+For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
 When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
@@ -46,7 +48,7 @@ Return `python_implementation` as JSON `{"files_changed": ["..."], "decisions": 
 
 ## Sources
 
-- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/python-patterns/SKILL.md` (all sections), `rules/python/coding-style.md`, `rules/python/patterns.md`, `rules/python/security.md`, `rules/common/coding-style.md`, `rules/common/patterns.md`, `rules/common/security.md`, and the formatting/type-checking/`print()`-warning substance of `rules/python/hooks.md` (intake-only; `~/.claude/settings.json` hook wiring dropped); enriched by ponytail (`DietrichGebert/ponytail@7801d061`, release `v5.3.3`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
+- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/python-patterns/SKILL.md` (all sections), `rules/python/coding-style.md`, `rules/python/patterns.md`, `rules/python/security.md`, `rules/common/coding-style.md`, `rules/common/patterns.md`, `rules/common/security.md`, and the formatting/type-checking/`print()`-warning substance of `rules/python/hooks.md` (intake-only; `~/.claude/settings.json` hook wiring dropped); enriched by ponytail (`DietrichGebert/ponytail@4b36f09c`, release `v5.4.0`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
 - Intents mapped: `python.implement`, `python.refactor`, `python.tooling-setup`.
 - Coexistence (ADR-0017): dropped host-specific `~/.claude/settings.json` PostToolUse hook instructions from `rules/python/hooks.md` and `security-reviewer` agent delegation from `rules/common/security.md` so MCoder's coordinator owns routing and host portability; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected, no hooks adopted).
 - Relations: complementary with `python-testing` (bidirectional via `reads`: TDD runs `python-testing` before `python-development`, feature delivery runs `python-development` before `python-testing`); complementary with `python-review` (bidirectional via `reads`: `python-development` before `python-review` for pre-merge audit, or `python-review` before `python-development` to remediate findings); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers.

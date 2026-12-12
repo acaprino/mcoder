@@ -50,7 +50,7 @@ Return `shortcut_ledger` as JSON `{"markers": [{"file": "...", "line": 1, "summa
 
 ## Sources
 
-- Source: ponytail (DietrichGebert/ponytail@7801d061243d7b753bad0e0b3c057cd250b11755, release v5.3.3, MIT) — `skills/ponytail-debt/SKILL.md`, Scan, Output, and Boundaries, packaged as `<package_root>/scripts/ponytail/skills/ponytail-debt/SKILL.source.md`.
+- Source: ponytail (DietrichGebert/ponytail@4b36f09c2754e7663f93afe1ee8b79b684e59356, release v5.4.0, MIT) — `skills/ponytail-debt/SKILL.md`, Scan, Output, and Boundaries, packaged as `<package_root>/scripts/ponytail/skills/ponytail-debt/SKILL.source.md`.
 - AI mapping: ponytail-debt → engineering.shortcut-ledger. The marker search locates evidence; the host AI determines whether a hit records a deferral. This is not a routing keyword rule.
 - Changes for coexistence (ADR-0017):
   - The trigger phrases and `/ponytail-debt` are not carried, and the marker word comes from the user's request instead of the slash argument (`/ponytail-debt TODO`): the coordinator classifies by meaning and the package registers no source command.

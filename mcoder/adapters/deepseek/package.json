@@ -1,0 +1,26 @@
+{
+  "name": "mcoder",
+  "version": "0.0.7",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "muro": {
+    "command": "mcoder",
+    "servers": [
+      {
+        "name": "mcoder-coordinator",
+        "command": "python",
+        "args": [
+          "<package_root>/muro.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": []
+  }
+}

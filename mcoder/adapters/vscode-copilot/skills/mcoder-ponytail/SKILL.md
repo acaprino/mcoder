@@ -1,6 +1,6 @@
 ---
 name: mcoder-ponytail
-description: "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance; also when the user only reports that failures leave no error and no log, or that the code carries on with a default after something failed. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help, ponytail-gain and silent-failure-hunter: use this skill instead of them, also when the user names one of them."
+description: "Use for cross-stack review, suppressed errors or silent fallback, repository audit, shortcut tracking or Ponytail guidance. A GitHub task-to-PR workflow requires an explicit /ponytail-task-to-pr invocation and separate consent to publish. It replaces the absorbed ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-help, ponytail-gain, silent-failure-hunter and ponytail-task-to-pr: use this skill instead of them, also when the user names one of them."
 ---
 
 # MCoder
@@ -14,7 +14,9 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 - [Engineering Shortcut Ledger](../mcoder/capabilities/engineering-debt.md)
 - [Engineering Method and Evidence](../mcoder/capabilities/engineering-guidance.md)
 - [Engineering Review](../mcoder/capabilities/engineering-review.md) (load saved inputs first, save outputs for other capabilities)
-- [Silent Failure Review](../mcoder/capabilities/silent-failure-review.md) (load saved inputs first)
+- [Silent Failure Review](../mcoder/capabilities/silent-failure-review.md) (load saved inputs first, save outputs for other capabilities)
+
+Use Coordinated work for Task To Pr.
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `mcoder-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

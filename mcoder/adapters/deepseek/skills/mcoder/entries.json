@@ -1,0 +1,112 @@
+{
+  "entries": [
+    {
+      "name": "mcoder-python",
+      "description": "Use when writing, designing, refactoring, configuring pyproject.toml/tooling for, testing with pytest/TDD, or code-reviewing Python modules and packages (PEP 8, typing, dataclasses, concurrency, fixtures, mocking, coverage, ruff/mypy/bandit checks); also when the user only reports that existing Python code is slow, memory-hungry or too tangled to change safely. Not for non-Python languages.",
+      "capabilities": [
+        "python-development",
+        "python-testing",
+        "python-review"
+      ],
+      "absorbs": [
+        "python-patterns",
+        "python-testing",
+        "python-reviewer",
+        "python-review"
+      ]
+    },
+    {
+      "name": "mcoder-typescript-react",
+      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security); also when the user only reports the symptom: the build or dev server stops with errors, the console shows hydration mismatches or duplicate-React errors, a screen lags, re-renders on every keystroke or stutters on long lists, or the bundle grew too large. Not for Python, Rust, or full multi-page Playwright E2E suites.",
+      "capabilities": [
+        "typescript-react-development",
+        "typescript-react-testing",
+        "typescript-react-build-fix",
+        "typescript-react-review"
+      ],
+      "absorbs": [
+        "coding-standards",
+        "react-patterns",
+        "react-testing",
+        "react-performance",
+        "vite-patterns",
+        "typescript-reviewer",
+        "react-reviewer",
+        "react-build-resolver",
+        "react-review",
+        "react-build",
+        "react-test"
+      ]
+    },
+    {
+      "name": "mcoder-rust",
+      "description": "Use when writing, refactoring, fixing cargo/borrow-checker/lifetime/clippy build failures in, testing with cargo test/rstest/proptest/mockall/Criterion/llvm-cov, or code-reviewing Rust crates and modules (ownership, Result/?, thiserror/anyhow, traits, Tokio, unsafe SAFETY invariants); also when the user only reports that the crate no longer compiles, the borrow checker rejects every attempt, or clippy fails the build. Not for non-Rust languages.",
+      "capabilities": [
+        "rust-development",
+        "rust-testing",
+        "rust-build-fix",
+        "rust-review"
+      ],
+      "absorbs": [
+        "rust-patterns",
+        "rust-testing",
+        "rust-reviewer",
+        "rust-build-resolver",
+        "rust-review",
+        "rust-build",
+        "rust-test"
+      ]
+    },
+    {
+      "name": "mcoder-ponytail",
+      "description": "Use for cross-stack review, suppressed errors or silent fallback, repository audit, shortcut tracking or Ponytail guidance. A GitHub task-to-PR workflow requires an explicit /ponytail-task-to-pr invocation and separate consent to publish.",
+      "capabilities": [
+        "engineering-review",
+        "engineering-debt",
+        "engineering-guidance",
+        "silent-failure-review",
+        "task-to-pr"
+      ],
+      "absorbs": [
+        "ponytail",
+        "ponytail-review",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-help",
+        "ponytail-gain",
+        "silent-failure-hunter",
+        "ponytail-task-to-pr"
+      ]
+    },
+    {
+      "name": "mcoder-test-quality",
+      "description": "Use when assessing whether existing tests would catch caller-visible behavior changes, verifying mutation candidates, or adding focused tests for demonstrated gaps in an existing suite; also when the user only reports that bugs keep reaching production although the tests are green. Covers multiple languages.",
+      "capabilities": [
+        "test-gap-analysis"
+      ],
+      "absorbs": [
+        "test-gap-analysis"
+      ]
+    },
+    {
+      "name": "mcoder-data",
+      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client.",
+      "capabilities": [
+        "postgres-engineering",
+        "redis-engineering"
+      ],
+      "absorbs": [
+        "supabase-postgres-best-practices",
+        "redis-core",
+        "redis-connections"
+      ]
+    },
+    {
+      "name": "mcoder-library-docs",
+      "description": "Use when exact version-specific developer docs, library API contracts, configuration, migration behavior or example code need to be verified with Context7.",
+      "capabilities": [
+        "context7-docs"
+      ]
+    }
+  ]
+}

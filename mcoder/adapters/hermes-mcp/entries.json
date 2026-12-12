@@ -59,12 +59,13 @@
     },
     {
       "name": "mcoder-ponytail",
-      "description": "Use for cross-stack code review, a focused review for suppressed errors and unsafe fallbacks, whole-repository audits, shortcut ledgers, or Ponytail method and benchmark guidance; also when the user only reports that failures leave no error and no log, or that the code carries on with a default after something failed.",
+      "description": "Use for cross-stack review, suppressed errors or silent fallback, repository audit, shortcut tracking or Ponytail guidance. A GitHub task-to-PR workflow requires an explicit /ponytail-task-to-pr invocation and separate consent to publish.",
       "capabilities": [
         "engineering-review",
         "engineering-debt",
         "engineering-guidance",
-        "silent-failure-review"
+        "silent-failure-review",
+        "task-to-pr"
       ],
       "absorbs": [
         "ponytail",
@@ -73,7 +74,8 @@
         "ponytail-debt",
         "ponytail-help",
         "ponytail-gain",
-        "silent-failure-hunter"
+        "silent-failure-hunter",
+        "ponytail-task-to-pr"
       ]
     },
     {

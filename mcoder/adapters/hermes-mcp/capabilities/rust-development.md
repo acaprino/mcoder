@@ -3,7 +3,7 @@ id: rust-development
 role: rust-engineering
 when: —
 after: []
-reads: ["rust_review_report", "rust_test_suite", "rust_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings"]
+reads: ["rust_review_report", "rust_test_suite", "rust_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report"]
 outputs: ["rust_implementation"]
 checks: ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]
 intent_checks: {"rust.implement": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"], "rust.refactor": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]}
@@ -20,6 +20,8 @@ conflicts: []
 Designs, implements, and refactors safe, idiomatic, performant Rust code with strict ownership, error handling, and minimal unsafe surface.
 
 ## Behavior
+
+For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
 When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
 
@@ -44,7 +46,7 @@ Return `rust_implementation` as JSON `{"files_changed": ["..."], "decisions": ["
 
 ## Sources
 
-- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/rust-patterns/SKILL.md`, `rules/rust/{coding-style,patterns,security}.md`, `rules/common/{coding-style,patterns,security}.md`, and the `cargo fmt`/`clippy`/`check` guidance of `rules/rust/hooks.md` (intake-only); enriched by ponytail (`DietrichGebert/ponytail@7801d061`, release `v5.3.3`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
+- Source: ecc (`affaan-m/ecc`, release `v2.2.3`, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`): `skills/rust-patterns/SKILL.md`, `rules/rust/{coding-style,patterns,security}.md`, `rules/common/{coding-style,patterns,security}.md`, and the `cargo fmt`/`clippy`/`check` guidance of `rules/rust/hooks.md` (intake-only); enriched by ponytail (`DietrichGebert/ponytail@4b36f09c`, release `v5.4.0`, MIT) `skills/ponytail/SKILL.md` packaged as `<package_root>/scripts/ponytail/SKILL.source.md`.
 - Intents mapped: `rust.implement`, `rust.refactor`.
 - Coexistence (ADR-0017): dropped Claude-only `~/.claude/settings.json` hook wiring from `rules/rust/hooks.md` and `security-reviewer` delegation from `rules/common/security.md`; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected).
 - Relations: complementary with `rust-testing`, `rust-build-fix`, and `rust-review` (all bidirectional via `reads`); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers; beside `python-*` and `typescript-react-*` (distinct language tracks).

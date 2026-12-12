@@ -1,0 +1,260 @@
+{
+  "examples": [
+    {
+      "title": "Read-only Python code review",
+      "task": "Review my current git diff of Python files for security issues, missing type hints, and anti-patterns before I open a PR without editing any code.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "python-review",
+          "intent": "python.review",
+          "reason": "The request asks for a read-only audit and verdict on modified Python files."
+        }
+      ],
+      "reason": "Single read-only review step; production files and tests stay untouched.",
+      "questions": []
+    },
+    {
+      "title": "Build, test, and review a Python module",
+      "task": "Build a typed Python CSV invoice parser with immutable dataclasses and clear error handling, add pytest tests with fixtures and parametrization, and run a final Python review.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "python-development",
+          "intent": "python.implement",
+          "reason": "Implement the idiomatic, typed Python parser module and data models first."
+        },
+        {
+          "capability": "python-testing",
+          "intent": "python.test-write",
+          "reason": "Add isolated pytest tests with fixtures and parametrization for the new module."
+        },
+        {
+          "capability": "python-review",
+          "intent": "python.review",
+          "reason": "Audit the completed implementation and tests with static analysis and a merge verdict."
+        }
+      ],
+      "reason": "Full Python delivery pipeline: implementation, pytest verification, then read-only review.",
+      "questions": []
+    },
+    {
+      "title": "React component with TDD, Vite config, and dual-lane review",
+      "task": "Use TDD with React Testing Library and Vitest to build an accessible React 19 filter bar component, add vite-plugin-checker in vite.config.ts, and run a React and TypeScript review before merging.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "typescript-react-testing",
+          "intent": "ts-react.test-write",
+          "reason": "Write failing behavior-focused RTL tests first (RED step)."
+        },
+        {
+          "capability": "typescript-react-development",
+          "step_id": "typescript-react-development#1",
+          "intent": "ts-react.implement",
+          "reason": "Implement the typed, accessible React 19 component to pass the tests."
+        },
+        {
+          "capability": "typescript-react-development",
+          "step_id": "typescript-react-development#2",
+          "intent": "ts-react.vite-config",
+          "reason": "Configure vite-plugin-checker and safe Vite build settings in vite.config.ts."
+        },
+        {
+          "capability": "typescript-react-review",
+          "intent": "ts-react.review-react",
+          "reason": "Run both TypeScript and React review lanes on the TSX changes before merge."
+        }
+      ],
+      "reason": "TDD component authoring, separate Vite configuration step, and combined TS + React read-only review.",
+      "questions": []
+    },
+    {
+      "title": "Optimize React performance and fix Vite build errors",
+      "task": "Our Vite React build is failing with duplicate React hook errors and TypeScript JSX errors; fix the build first, then eliminate async waterfalls and barrel imports slowing down the dashboard.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "typescript-react-build-fix",
+          "intent": "ts-react.build-fix",
+          "reason": "Resolve the broken Vite/JSX build and duplicate React dependency surgically first."
+        },
+        {
+          "capability": "typescript-react-development",
+          "intent": "ts-react.performance",
+          "reason": "Eliminate async waterfalls and barrel imports once the build is green."
+        }
+      ],
+      "reason": "Surgical build repair runs before performance optimization.",
+      "questions": []
+    },
+    {
+      "title": "Surgical Rust borrow-checker fix and review",
+      "task": "Fix the E0502 borrow-checker error and clippy warnings breaking cargo check in src/job.rs, then review the Rust diff for unsafe SAFETY invariants and error handling.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "rust-build-fix",
+          "intent": "rust.build-fix",
+          "reason": "Surgically resolve E0502 and clippy failures without introducing unsafe or unwrap()."
+        },
+        {
+          "capability": "rust-review",
+          "intent": "rust.review",
+          "reason": "Audit the fixed Rust diff for safety invariants, ownership, and error handling."
+        }
+      ],
+      "reason": "Build resolver fixes compilation cleanly, handing rust_build_report to the read-only Rust reviewer.",
+      "questions": []
+    },
+    {
+      "title": "Polyglot Tauri feature: Rust backend + React viewer",
+      "task": "Implement a typed Rust command with thiserror in src-tauri, add Rust unit tests, wire a React/TypeScript viewer hook for it, and review both the Rust and React changes.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "rust-development",
+          "intent": "rust.implement",
+          "reason": "Implement the idiomatic Rust module and typed error handling first."
+        },
+        {
+          "capability": "rust-testing",
+          "intent": "rust.test-write",
+          "reason": "Add unit tests covering valid and error paths in Rust."
+        },
+        {
+          "capability": "typescript-react-development",
+          "intent": "ts-react.implement",
+          "reason": "Build the strict TypeScript/React hook consuming the command."
+        },
+        {
+          "capability": "rust-review",
+          "intent": "rust.review",
+          "reason": "Audit the Rust changes for safety, ownership, and error handling."
+        },
+        {
+          "capability": "typescript-react-review",
+          "intent": "ts-react.review-react",
+          "reason": "Audit the TypeScript and React hook changes across both lanes."
+        }
+      ],
+      "reason": "Polyglot workflow composing MCoder's Rust and TypeScript/React specialists sequentially with non-overlapping ownership.",
+      "questions": []
+    },
+    {
+      "title": "Whole-repository Ponytail audit and shortcut ledger",
+      "task": "Audit this whole repository for concrete bugs, scale issues, missing tests, and dead code, and also list every shortcut: comment that is missing an upgrade trigger.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "engineering-review",
+          "intent": "engineering.codebase-audit",
+          "reason": "Audit the full repository beyond a single diff for concrete risks and lean cuts."
+        },
+        {
+          "capability": "engineering-debt",
+          "intent": "engineering.shortcut-ledger",
+          "reason": "Inventory deliberate shortcut comments and flag entries missing an upgrade trigger."
+        }
+      ],
+      "reason": "Two complementary read-only Ponytail reports with separate outputs and zero code edits.",
+      "questions": []
+    },
+    {
+      "title": "Language outside current catalog",
+      "task": "Write a Go gRPC microservice with goroutine worker pools and table-driven Go tests.",
+      "stack_tokens": [],
+      "status": "no_match",
+      "selections": [],
+      "reason": "MCoder covers Python, TypeScript/React/Vite, and Rust specialists plus Ponytail review/audit/debt/guidance; Go language implementation is not in the catalog.",
+      "questions": []
+    },
+    {
+      "title": "Review test gaps in an existing suite",
+      "task": "Which public outcomes could change without my existing pytest tests failing? Inspect the source and tests without running mutations.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "test-gap-analysis",
+          "intent": "test-gap.assess",
+          "reason": "Behavior-based assessment of an existing suite is separate from coverage metrics or writing a new suite."
+        }
+      ],
+      "reason": "Behavior-based assessment of an existing suite is separate from coverage metrics or writing a new suite.",
+      "questions": []
+    },
+    {
+      "title": "Review Redis connection pooling",
+      "task": "Review how our Redis client pools connections and decide whether pipelining these independent reads is appropriate.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "redis-engineering",
+          "intent": "data.redis",
+          "reason": "Connection and batching decisions belong to the Redis specialist."
+        }
+      ],
+      "reason": "Connection and batching decisions belong to the Redis specialist.",
+      "questions": []
+    },
+    {
+      "title": "Check the React API before implementation",
+      "task": "Check Context7 for the exact React 19 useActionState signature, then implement the typed form using the verified API.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "context7-docs",
+          "intent": "engineering.library-docs",
+          "reason": "The docs evidence supplies an API contract used by implementation."
+        },
+        {
+          "capability": "typescript-react-development",
+          "intent": "ts-react.implement",
+          "reason": "The docs evidence supplies an API contract used by implementation."
+        }
+      ],
+      "reason": "The docs evidence supplies an API contract used by implementation.",
+      "questions": []
+    },
+    {
+      "title": "Due test, due giudizi",
+      "task": "Assess only test_totals_rounding and test_empty_cart in the attached tests and production code. Give each a read-only verdict. Do not edit or run anything.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "test-gap-analysis",
+          "intent": "test-gap.per-test",
+          "reason": "La richiesta delimita i singoli test e vieta le modifiche."
+        }
+      ],
+      "reason": "La richiesta delimita i singoli test e vieta le modifiche.",
+      "questions": []
+    },
+    {
+      "title": "Request an approval-gated PR workflow",
+      "task": "/ponytail-task-to-pr Riprendi la PR #44 e mostrami il piano prima di pubblicare.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "task-to-pr",
+          "intent": "engineering.task-to-pr",
+          "reason": "Named request, still awaiting external action approval."
+        }
+      ],
+      "reason": "Named request, still awaiting external action approval.",
+      "questions": []
+    }
+  ]
+}

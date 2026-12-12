@@ -9,7 +9,7 @@ MCoder is a plugin built with Muro. It is installed so that the work of the skil
 - `mcoder-python`: Python Development; Python Testing; Python Review
 - `mcoder-typescript-react`: TypeScript, React & Vite Development; TypeScript & React Testing; TypeScript & React Build Resolver; TypeScript & React Review
 - `mcoder-rust`: Rust Development; Rust Testing; Rust Build Resolver; Rust Review
-- `mcoder-ponytail`: Engineering Review; Engineering Shortcut Ledger; Engineering Method and Evidence; Silent Failure Review
+- `mcoder-ponytail`: Engineering Review; Engineering Shortcut Ledger; Engineering Method and Evidence; Silent Failure Review; Task To Pr
 - `mcoder-test-quality`: Test Gap Analysis
 - `mcoder-data`: PostgreSQL Engineering; Redis Engineering
 - `mcoder-library-docs`: Context7 Documentation
@@ -23,7 +23,7 @@ MCoder is a plugin built with Muro. It is installed so that the work of the skil
 
 # MCoder session policy
 
-One absorbed source contributes scoped session rules in its own words: Ponytail v5.3.3. A line marked [MCoder] is a change made so that it, the package's capabilities and sibling plugins can coexist.
+One absorbed source contributes scoped session rules in its own words: Ponytail v5.4.0. A line marked [MCoder] is a change made so that it, the package's capabilities and sibling plugins can coexist.
 
 # Ponytail, lazy senior dev mode
 
