@@ -6,7 +6,7 @@ Programming-language specialists unified in one [Muro](https://github.com/acapri
 
 ## Language specialists
 
-The project combines seven pinned sources. The examples below cover the language
+The project combines eight pinned sources. The examples below cover the language
 specialists from [ECC](https://github.com/affaan-m/ecc). Other entries cover engineering
 review, testing, data stores and documentation lookup. Inspect `delivery.json` in the
 unpacked project for the separate session policy.
@@ -23,6 +23,14 @@ unpacked project for the separate session policy.
 - **`typescript-react-testing`** (`ts-react.test-write`, `ts-react.test-coverage`) — behavior-focused React Testing Library, Vitest/Jest, `userEvent`, MSW network mocking, `axe` accessibility checks, and layered coverage targets.
 - **`typescript-react-build-fix`** (`ts-react.build-fix`) — surgical JSX/TSX, bundler (Vite/webpack/Next.js/CRA/Parcel/esbuild/Rsbuild/Bun), dependency, RSC boundary, and hydration mismatch repair.
 - **`typescript-react-review`** (`ts-react.review-ts`, `ts-react.review-react`) — read-only TypeScript/JS review and dual-lane React + TypeScript review with `PASS`/`WARNING`/`FAIL` verdict.
+
+### Native web platform (`mcoder-web-platform`)
+
+- `web.review` and `web.implement` cover browser behavior and compatibility for a specific feature, including native HTML, CSS and DOM APIs.
+- `web.diagnose` and `web.optimize` trace slow interactions, late paints and layout shifts. React rerenders and bundle tuning stay with `mcoder-typescript-react`.
+- `web.legacy-audit` and `web.modernize` inspect a project or directory for browser workarounds. The audit reports its scope and retained fallbacks. Migration includes edits and regression checks.
+
+The entry opens [Modern Web Guidance v1.0.4](https://github.com/GoogleChrome/modern-web-guidance/tree/v1.0.4) guides locally. It checks compatibility against the project's browser targets and identifies gaps in current support data. The local review uses source inspection without the upstream CLI or its telemetry. The guides are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the upstream code under Apache-2.0.
 
 ### Rust (`mcoder-rust`)
 

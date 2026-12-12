@@ -173,3 +173,52 @@ def test_resume_returns_the_step_the_map_stopped_at(start):
     resumed = host.coordinate(action="resume")
     assert (resumed["mode"], resumed["capability"], resumed["map_id"]) == ("step", second["capability"], first["map_id"])
     assert set(first["required_outputs"]) <= set(resumed["recorded_outputs"])
+
+
+@pytest.mark.parametrize("case_id,key", [
+    ("web-api-react", "web_platform_result"),
+    ("web-diagnose-react", "web_performance"),
+    ("web-legacy-target", "web_modernization"),
+])
+@pytest.mark.parametrize("status", ["pass", "not-tested"])
+def test_browser_evidence_replaces_or_retires_the_previous_revision(start, case_id, key, status):
+    host = start("codex")
+    case = next(item for item in CHAINS if item["id"] == case_id)
+    producer, consumer = case["expect"]["capabilities"]
+
+    def evidence_for(capability):
+        return host.coordinate(action="inputs", capability=capability)["recorded_outputs"].get(key)
+
+    old = json.dumps({"scope": "checkout", "revision": "old"})
+    new = json.dumps({"scope": "checkout", "revision": "current"})
+    host.coordinate(action="record", direct=True, capability=producer, payload={key: old})
+    assert evidence_for(consumer) == old
+    assert evidence_for("python-development") is None
+
+    first = plan(host, case)
+    assert host.coordinate(action="inputs", capability=consumer)["mode"] == "active-map"
+    checks = [{"name": check, "status": status, "evidence": "Browser fixture"} for check in first["checks"]]
+    second = host.coordinate(action="step", map_id=first["map_id"], capability=producer,
+                             payload={"outputs": {key: new}, "checks": checks})
+    assert second["capability"] == consumer
+    assert second["recorded_outputs"][key] == new
+    assert submit(host, second)["mode"] == "completed"
+    assert evidence_for(consumer) == (new if status == "pass" else None)
+
+
+def test_web_entry_exposes_the_local_guides_without_a_second_skill(start):
+    host = start("codex")
+    request = host.coordinate(action="plan", task="Explain native dialog focus.",
+                              focus=["mcoder-web-platform"])
+    assert {row["id"] for row in request["catalog"] if not row.get("brief")} == {
+        "web-platform-development", "web-platform-performance", "web-platform-modernization",
+    }
+    manifest = json.loads((RELEASE / "sources.json").read_text(encoding="utf-8"))
+    src = next(item for item in manifest["sources"] if item["id"] == "modern-web-guidance")
+    assert (src["pin"], src["release"], src["commit"]) == (
+        "release", "v1.0.4", "583b65a74d801452949eee62242c1e432b804b1e")
+    assert src["guide_license"] == "CC-BY-4.0" and not src["runtime_deps"]
+    helpers = RELEASE / "adapters" / "codex" / "skills" / SLUG / "scripts" / src["id"]
+    assert len(list((helpers / "guides").glob("*/*.md"))) == 215
+    assert not list(helpers.rglob("SKILL.md"))
+    assert not (helpers / "chrome-extensions").exists()
