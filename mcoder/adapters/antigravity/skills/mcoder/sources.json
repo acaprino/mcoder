@@ -3,8 +3,8 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.0.7",
-    "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite or Rust. Covers PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr.",
+    "version": "0.0.8",
+    "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr.",
     "replaces": [
       "python-patterns",
       "python-testing",
@@ -39,7 +39,8 @@
       "redis-core",
       "redis-connections",
       "silent-failure-hunter",
-      "ponytail-task-to-pr"
+      "ponytail-task-to-pr",
+      "modern-web-guidance"
     ]
   },
   "stack": {
@@ -483,6 +484,53 @@
           "reason": "The source uses package.json as an example of a dependency version in the target project. The Context7 monorepo root package manifest is not needed to run the published CLI or connected MCP tools."
         }
       ]
+    },
+    {
+      "id": "modern-web-guidance",
+      "repo_url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "pin": "release",
+      "release": "v1.0.4",
+      "license": "Apache-2.0",
+      "copyright": "Modern Web Guidance by GoogleChrome and contributors. Code under Apache-2.0. Guides under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See README.md, License, for MDN and standards credits.",
+      "selected_paths": [
+        "README.md",
+        "skills/modern-web-guidance/SKILL.md",
+        "skills/modern-web-guidance/guides/**"
+      ],
+      "notice_paths": [
+        "README.md"
+      ],
+      "intake_only_paths": [
+        "skills/modern-web-guidance/SKILL.md"
+      ],
+      "excluded_paths": [
+        "skills/chrome-extensions/**",
+        ".github/**",
+        "assets/**",
+        "policies/**"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Implement and review native HTML, CSS and browser APIs independently of framework, diagnose and improve web performance, and audit or migrate legacy web patterns. Use local guides on demand, reconciling dated fallbacks with the project targets."
+      },
+      "omissions": [
+        {
+          "paths": [
+            ".github/img/**",
+            "CONTRIBUTING.md"
+          ],
+          "reason": "README links to artwork and contributor instructions. The License section and credits travel unchanged. No artwork or contribution process is used by these capabilities."
+        },
+        {
+          "paths": [
+            "package.json"
+          ],
+          "reason": "The WebAssembly guide references a build script in the consuming app. The upstream editor and CLI package manifest does not supply that script."
+        }
+      ],
+      "guide_license": "CC-BY-4.0",
+      "guide_attribution": "https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides"
     }
   ]
 }

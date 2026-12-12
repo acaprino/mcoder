@@ -17,7 +17,7 @@
     },
     {
       "name": "mcoder-typescript-react",
-      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security); also when the user only reports the symptom: the build or dev server stops with errors, the console shows hydration mismatches or duplicate-React errors, a screen lags, re-renders on every keystroke or stutters on long lists, or the bundle grew too large. Not for Python, Rust, or full multi-page Playwright E2E suites.",
+      "description": "Use when writing, refactoring, optimizing performance of, configuring Vite for, fixing builds/hydration in, testing with RTL/Vitest/Jest/MSW, or code-reviewing TypeScript, JavaScript, and React 18/19 code (strict types, hooks, RSC, a11y, security); also when the user only reports the symptom: the build or dev server stops with errors, the console shows hydration mismatches or duplicate-React errors, a React component re-renders on every keystroke or stutters on long lists, or the bundle grew too large. Exclude native browser-only tasks and full Playwright E2E suites.",
       "capabilities": [
         "typescript-react-development",
         "typescript-react-testing",
@@ -106,6 +106,18 @@
       "description": "Use when exact version-specific developer docs, library API contracts, configuration, migration behavior or example code need to be verified with Context7.",
       "capabilities": [
         "context7-docs"
+      ]
+    },
+    {
+      "name": "mcoder-web-platform",
+      "description": "Use for native HTML, CSS, DOM and browser APIs in any framework. Implement or review dialogs, popovers, forms, web components, accessibility, browser support and fallbacks. Diagnose or fix slow paints, delayed interactions, shifting layouts and Core Web Vitals. Audit or migrate legacy browser patterns. Exclude visual direction, SEO reports, extension development, React rerenders and bundler problems.",
+      "capabilities": [
+        "web-platform-development",
+        "web-platform-performance",
+        "web-platform-modernization"
+      ],
+      "absorbs": [
+        "modern-web-guidance"
       ]
     }
   ]

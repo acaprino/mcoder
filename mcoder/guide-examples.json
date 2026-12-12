@@ -255,6 +255,51 @@
       ],
       "reason": "Named request, still awaiting external action approval.",
       "questions": []
+    },
+    {
+      "title": "Implement a native confirmation dialog",
+      "task": "Make the checkout confirmation a native modal dialog with focus return, Escape and a fallback for older browsers.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "web-platform-development",
+          "intent": "web.implement",
+          "reason": "A specific browser behavior needs an implementation."
+        }
+      ],
+      "reason": "A specific browser behavior needs an implementation.",
+      "questions": []
+    },
+    {
+      "title": "Diagnose a slow interaction",
+      "task": "Tapping the Buy button takes half a second to paint. Explain which phase of INP is slow from my trace. Leave the code unchanged.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "web-platform-performance",
+          "intent": "web.diagnose",
+          "reason": "Attribute the interaction delay without applying a change."
+        }
+      ],
+      "reason": "Attribute the interaction delay without applying a change.",
+      "questions": []
+    },
+    {
+      "title": "Migrate legacy browser patterns",
+      "task": "Modernize legacy DOM patterns across src/widgets. Replace the safe cases and keep fallbacks needed on our supported mobile browsers.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "web-platform-modernization",
+          "intent": "web.modernize",
+          "reason": "A migration across a subtree includes edits and verification."
+        }
+      ],
+      "reason": "A migration across a subtree includes edits and verification.",
+      "questions": []
     }
   ]
 }

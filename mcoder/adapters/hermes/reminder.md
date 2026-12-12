@@ -1,1 +1,1 @@
-Muro reminder (MCoder): invoke matching skill(s) before covered work (mcoder-python, mcoder-typescript-react, mcoder-rust, mcoder-ponytail, mcoder-test-quality, mcoder-data, mcoder-library-docs; multi-area: mcoder); skip only for trivial user-specified edits.
+Muro reminder (MCoder): invoke matching skill(s) before covered work (mcoder-python, mcoder-typescript-react, mcoder-rust, mcoder-ponytail, mcoder-test-quality, mcoder-data, mcoder-library-docs, mcoder-web-platform; multi-area: mcoder); skip only for trivial user-specified edits.

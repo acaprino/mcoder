@@ -3,7 +3,7 @@ id: engineering-review
 role: engineering-reviewer
 when: "—"
 after: []
-reads: ["python_implementation", "ts_react_implementation", "rust_implementation", "test_gap_report", "postgres_changes_or_findings", "redis_changes_or_findings"]
+reads: ["python_implementation", "ts_react_implementation", "rust_implementation", "test_gap_report", "postgres_changes_or_findings", "redis_changes_or_findings", "web_platform_result", "web_performance", "web_modernization"]
 outputs: ["code_review_findings", "code_review_coverage"]
 checks: ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"]
 intent_checks: {"engineering.change-review": ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"], "engineering.codebase-audit": ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"]}
@@ -23,6 +23,8 @@ The packaged original of the requested intent is the full version and wins where
 - When `engineering.codebase-audit` → open `<package_root>/scripts/ponytail/skills/ponytail-audit/SKILL.source.md` at the section each step names.
 
 ## Behavior
+
+If recorded, compare `web_platform_result`, `web_performance` or `web_modernization` with the current revision, files and browser policy. Discard stale findings and verify applicable ones. Trace affected UI callers and user-visible regressions across the stack. Preserve the read-only review boundary.
 
 When relevant outputs are present, use the prior test gap and data-layer findings as leads. Verify the evidence and combine overlapping findings before reporting.
 
@@ -76,3 +78,5 @@ Return `code_review_findings` as JSON `{"scope": "...", "verdict": "...", "findi
   - `python-development`, `typescript-react-development`, `rust-development` (cross-source, downstream via optional `reads`): can audit recently implemented cross-stack changes when recorded; never forces a prerequisite.
   - `python-review`, `typescript-react-review`, `rust-review` (cross-source, beside): those own single-language static/type/framework reviews; this owns stack-agnostic lean/load/caller-trace reviews and whole-repo audits.
   - `engineering-debt` and `engineering-guidance` (same source, beside): marked shortcuts and method/benchmark lookups, no shared output.
+
+- Relations: optional evidence from the three web-platform capabilities informs this step without triggering browser work.

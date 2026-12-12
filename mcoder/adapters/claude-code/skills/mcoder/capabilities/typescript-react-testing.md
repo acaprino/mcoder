@@ -3,7 +3,7 @@ id: typescript-react-testing
 role: typescript-react-testing
 when: —
 after: []
-reads: ["ts_react_implementation", "ts_react_review_report", "ts_react_build_report"]
+reads: ["ts_react_implementation", "ts_react_review_report", "ts_react_build_report", "web_platform_result", "web_performance", "web_modernization"]
 outputs: ["ts_react_test_suite"]
 checks: ["behavior_and_a11y_tested", "ts_react_tests_run", "ts_react_coverage_checked"]
 intent_checks: {"ts-react.test-write": ["behavior_and_a11y_tested", "ts_react_tests_run", "ts_react_coverage_checked"], "ts-react.test-coverage": ["ts_react_tests_run", "ts_react_coverage_checked"]}
@@ -20,6 +20,8 @@ conflicts: []
 Writes and verifies behavior-focused TypeScript and React tests with TDD, React Testing Library, MSW, and coverage targets.
 
 ## Behavior
+
+If recorded, compare `web_platform_result`, `web_performance` or `web_modernization` with the current revision, files and browser policy. Discard stale findings and verify applicable ones. Derive regression cases for the documented browser behavior and retained fallbacks. Use a real browser for behavior the test DOM cannot expose. Distinguish missing coverage from a verified pass.
 
 1. **Read context & originals:** inspect `package.json`, `vitest.config.*`/`jest.config.*`, existing tests, and any `ts_react_implementation`, `ts_react_review_report`, or `ts_react_build_report` in `recorded_outputs`. Open only the needed sections in `<package_root>/scripts/ecc/skills/react-testing/SKILL.source.md`, `<package_root>/scripts/ecc/commands/react-test.md`, `<package_root>/scripts/ecc/rules/react/testing.md`, `<package_root>/scripts/ecc/rules/typescript/testing.md`, and `<package_root>/scripts/ecc/rules/common/testing.md`.
 2. **Respect runner & TDD cycle:** detect and follow the project's runner (Vitest for Vite-based projects, Jest for existing Jest setups, or `node --test` when used for pure TS logic); never mix RTL + Playwright CT in the same repo without clear lane separation. Follow RED (failing behavior test) -> GREEN (minimal passing code) -> REFACTOR and AAA structure with descriptive behavior names.
@@ -43,3 +45,5 @@ Return `ts_react_test_suite` as JSON `{"test_files": ["..."], "setup_files": [".
 - Intents mapped: `ts-react.test-write`, `ts-react.test-coverage`.
 - Coexistence (ADR-0017): dropped upstream `/react-test` slash command wrapper and `tdd-guide`/`e2e-runner` agent delegations so MCoder's coordinator handles routing; Playwright E2E skill deferred from MCoder 0.0.1.
 - Relations: complementary with `typescript-react-development` (bidirectional via `reads`), `typescript-react-build-fix` (bidirectional via `reads`), and `typescript-react-review` (bidirectional via `reads`).
+
+- Relations: optional evidence from the three web-platform capabilities informs this step without triggering browser work.

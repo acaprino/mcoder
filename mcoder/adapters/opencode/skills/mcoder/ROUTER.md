@@ -24,6 +24,9 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 | redis-engineering | redis-specialist | — | — | redis_changes_or_findings | data.redis |
 | context7-docs | library-documentation | — | — | library_documentation | engineering.library-docs |
 | task-to-pr | task-to-pr | — | — | pr_review_result | engineering.task-to-pr |
+| web-platform-development | web-platform-development | — | — | web_platform_result | web.implement, web.review |
+| web-platform-performance | web-platform-performance | — | — | web_performance | web.diagnose, web.optimize |
+| web-platform-modernization | web-platform-modernization | — | — | web_modernization | web.legacy-audit, web.modernize |
 
 ## Harmonization record
 
@@ -41,3 +44,6 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 - Test gap analysis complements language-specific testing and review. General engineering review can use a prior analysis as evidence about missing tests. Silent Failure Hunter covers an explicit error-handling review and can consume earlier review findings.
 - PostgreSQL and Redis own their respective data and client contracts. Their findings inform code review and their outcomes inform complementary app implementation, when both are requested.
 - Context7 documentation can be used directly, or upstream of database and language work when library or API evidence matters. The rest of the catalog has no forced prerequisite on it.
+
+- Modern Web Guidance v1.0.4 adds native behavior, browser performance and project-wide legacy inspection. Each distinguishes read-only and change requests. A named feature stays with web-platform-development. A metric-led fix stays with web-platform-performance. A sweep stays with web-platform-modernization. Combine only explicitly requested outcomes.
+- React owns hooks, types and rendering, including rerender performance. Browser APIs inside components remain native work. Share current evidence through optional reads before a framework implementation, test, or cross-stack review. Keep extension development, aesthetic choices and SEO diagnosis outside this entry.

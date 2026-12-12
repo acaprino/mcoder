@@ -1,4 +1,4 @@
-MCoder v0.0.7 — Aggregated NOTICE
+MCoder v0.0.8 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MCoder:
 
@@ -28,6 +28,10 @@ The following upstream works are adapted and merged into MCoder:
 - context7 — MIT (see LICENSES/context7.txt)
   Copyright (c) 2021 Upstash, Inc.
   Modified and merged into MCoder.
+
+- modern-web-guidance — Apache-2.0 (see LICENSES/modern-web-guidance.txt)
+  Modified and merged into MCoder.
+  Third-party notices for material included in this source: scripts/modern-web-guidance/README.md
 
 Runtime Dependencies (Not Bundled):
   - pytest (>=7.4.0): MIT (separate target project dependency)

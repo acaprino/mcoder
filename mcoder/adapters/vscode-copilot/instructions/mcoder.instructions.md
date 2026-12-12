@@ -13,6 +13,7 @@ MCoder is a plugin built with Muro. It is installed so that the work of the skil
 - `mcoder-test-quality`: Test Gap Analysis
 - `mcoder-data`: PostgreSQL Engineering; Redis Engineering
 - `mcoder-library-docs`: Context7 Documentation
+- `mcoder-web-platform`: Native web features; Web performance; Legacy web modernization
 - `mcoder`: the whole catalog, when the work spans several of the skills above or none of them fits
 
 1. Before you do work one of these skills covers, invoke that skill: when the work is the request, when it comes up inside a larger task, and for each later change to it. Do not do it by hand first. Skip invocation only for a trivial, self-contained edit whose exact change the user already specified and that needs none of a skill's method, craft or coordination.

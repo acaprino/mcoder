@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mcoder",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "MCoder \u2014 unified multi-host coordinator plugin"
 }
