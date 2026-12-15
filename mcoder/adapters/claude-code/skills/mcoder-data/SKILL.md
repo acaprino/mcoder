@@ -1,6 +1,6 @@
 ---
 name: mcoder-data
-description: "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client. It replaces the absorbed supabase-postgres-best-practices, redis-core and redis-connections: use this skill instead of them, also when the user names one of them."
+description: "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client. Use for RabbitMQ topology, delivery guarantees, retry, outbox, security, upgrades, capacity or diagnosis, including stuck queues, missing or duplicate events, slow confirms and blocked publishers. Generic chat and other brokers are outside the RabbitMQ scope. It replaces the absorbed supabase-postgres-best-practices, redis-core, redis-connections, messaging, rabbitmq-production and rabbitmq-expert: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
@@ -14,6 +14,7 @@ If the whole result needs more than one procedure, use Coordinated work before s
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
 - [PostgreSQL Engineering](../mcoder/capabilities/postgres-engineering.md) (load saved inputs first, save outputs for other capabilities)
+- [RabbitMQ Engineering](../mcoder/capabilities/rabbitmq-engineering.md) (load saved inputs first, save outputs for other capabilities)
 - [Redis Engineering](../mcoder/capabilities/redis-engineering.md) (load saved inputs first, save outputs for other capabilities)
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `mcoder-coordinator`

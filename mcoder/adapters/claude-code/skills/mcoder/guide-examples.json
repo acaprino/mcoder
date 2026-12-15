@@ -300,6 +300,21 @@
       ],
       "reason": "A migration across a subtree includes edits and verification.",
       "questions": []
+    },
+    {
+      "title": "RabbitMQ delivery incident",
+      "task": "RabbitMQ conferma gli invii ma la coda ordini resta vuota. Non trovo le fatture.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "rabbitmq-engineering",
+          "intent": "rabbitmq.diagnose",
+          "reason": "Trace a confirmed publish through bindings and consumption using read-only evidence."
+        }
+      ],
+      "reason": "An unexplained routing symptom requires diagnosis before any change.",
+      "questions": []
     }
   ]
 }

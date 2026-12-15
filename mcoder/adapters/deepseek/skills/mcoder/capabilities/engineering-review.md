@@ -3,7 +3,7 @@ id: engineering-review
 role: engineering-reviewer
 when: "—"
 after: []
-reads: ["python_implementation", "ts_react_implementation", "rust_implementation", "test_gap_report", "postgres_changes_or_findings", "redis_changes_or_findings", "web_platform_result", "web_performance", "web_modernization"]
+reads: ["python_implementation", "ts_react_implementation", "rust_implementation", "test_gap_report", "postgres_changes_or_findings", "redis_changes_or_findings", "rabbitmq_changes_or_findings", "web_platform_result", "web_performance", "web_modernization"]
 outputs: ["code_review_findings", "code_review_coverage"]
 checks: ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"]
 intent_checks: {"engineering.change-review": ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"], "engineering.codebase-audit": ["target_and_load_stated", "connected_flows_inspected", "findings_have_concrete_evidence", "limits_respected", "report_only"]}
@@ -26,7 +26,7 @@ The packaged original of the requested intent is the full version and wins where
 
 If recorded, compare `web_platform_result`, `web_performance` or `web_modernization` with the current revision, files and browser policy. Discard stale findings and verify applicable ones. Trace affected UI callers and user-visible regressions across the stack. Preserve the read-only review boundary.
 
-When relevant outputs are present, use the prior test gap and data-layer findings as leads. Verify the evidence and combine overlapping findings before reporting.
+When relevant outputs are present, use the prior test gap, data-layer and RabbitMQ findings as leads. Verify the evidence and combine overlapping findings before reporting.
 
 1. **Scope.** Check `recorded_outputs` for `python_implementation`, `ts_react_implementation`, or `rust_implementation` when auditing recently changed code.
    - When `engineering.change-review`: review what the user names (uncommitted or staged changes, a branch, a PR link, files); nothing named: uncommitted changes, or the last commit if there are none.
@@ -80,3 +80,4 @@ Return `code_review_findings` as JSON `{"scope": "...", "verdict": "...", "findi
   - `engineering-debt` and `engineering-guidance` (same source, beside): marked shortcuts and method/benchmark lookups, no shared output.
 
 - Relations: optional evidence from the three web-platform capabilities informs this step without triggering browser work.
+- Relations: use recorded RabbitMQ delivery and failure constraints from rabbitmq-engineering for affected client code. Verify them against this task without requiring broker work for unrelated code.

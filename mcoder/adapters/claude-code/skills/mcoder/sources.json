@@ -3,8 +3,8 @@
     "slug": "mcoder",
     "name": "MCoder",
     "command": "mcoder",
-    "version": "0.0.8",
-    "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr.",
+    "version": "0.0.9",
+    "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr. Use for RabbitMQ architecture, delivery, security, upgrades, performance or incidents, including missing messages, duplicates, stuck queues and blocked publishers.",
     "replaces": [
       "python-patterns",
       "python-testing",
@@ -40,7 +40,10 @@
       "redis-connections",
       "silent-failure-hunter",
       "ponytail-task-to-pr",
-      "modern-web-guidance"
+      "modern-web-guidance",
+      "messaging",
+      "rabbitmq-production",
+      "rabbitmq-expert"
     ]
   },
   "stack": {
@@ -531,6 +534,27 @@
       ],
       "guide_license": "CC-BY-4.0",
       "guide_attribution": "https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance/guides"
+    },
+    {
+      "id": "messaging",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Alfio",
+      "selected_paths": [
+        "plugins/messaging/agents/rabbitmq-expert.agent.md",
+        "plugins/messaging/skills/rabbitmq-production",
+        "plugins/messaging/LICENSES/neo-rabbitmq-MIT.txt"
+      ],
+      "notice_paths": [
+        "plugins/messaging/LICENSES/neo-rabbitmq-MIT.txt"
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Absorb the RabbitMQ production skill and expert role on demand in MCoder. Preserve the client-neutral topology, delivery, diagnostics, tuning, TLS and upgrade decisions, source notices and evidence requirements. Reuse existing language specialists for client implementation."
+      },
+      "repo_url": "https://github.com/acaprino/messaging.git",
+      "commit": "01e7c27578da9c077ded80d5b3f5173910a46fa6",
+      "pin": "static",
+      "license_path": "plugins/messaging/LICENSE"
     }
   ]
 }

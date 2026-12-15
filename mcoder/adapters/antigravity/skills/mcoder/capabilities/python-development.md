@@ -3,7 +3,7 @@ id: python-development
 role: python-engineering
 when: —
 after: []
-reads: ["python_review_report", "python_test_suite", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report"]
+reads: ["python_review_report", "python_test_suite", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "rabbitmq_changes_or_findings", "code_review_findings", "silent_failure_report"]
 outputs: ["python_implementation"]
 checks: ["idiomatic_typed_code", "boundary_security_clean", "tooling_config_valid", "static_checks_run"]
 intent_checks: {"python.implement": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.refactor": ["idiomatic_typed_code", "boundary_security_clean", "static_checks_run"], "python.tooling-setup": ["tooling_config_valid", "static_checks_run"]}
@@ -23,7 +23,7 @@ Designs, implements, refactors, and configures idiomatic, typed, maintainable Py
 
 For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
-When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
+When relevant outputs are present, use the verified library API or database, broker or client contract from recorded_outputs to guide this implementation.
 
 1. **Read context first:** inspect target files, `pyproject.toml`/`setup.py` (`requires-python`), and any earlier `python_review_report` or `python_test_suite` in `recorded_outputs`. Open only the sections needed:
    - When `python.implement` → `<package_root>/scripts/ecc/skills/python-patterns/SKILL.source.md` (patterns, typing, error handling, concurrency) plus `rules/python/{coding-style,patterns,security}.md` and `rules/common/{coding-style,patterns,security}.md`.
@@ -52,3 +52,4 @@ Return `python_implementation` as JSON `{"files_changed": ["..."], "decisions": 
 - Intents mapped: `python.implement`, `python.refactor`, `python.tooling-setup`.
 - Coexistence (ADR-0017): dropped host-specific `~/.claude/settings.json` PostToolUse hook instructions from `rules/python/hooks.md` and `security-reviewer` agent delegation from `rules/common/security.md` so MCoder's coordinator owns routing and host portability; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected, no hooks adopted).
 - Relations: complementary with `python-testing` (bidirectional via `reads`: TDD runs `python-testing` before `python-development`, feature delivery runs `python-development` before `python-testing`); complementary with `python-review` (bidirectional via `reads`: `python-development` before `python-review` for pre-merge audit, or `python-review` before `python-development` to remediate findings); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers.
+- Relations: use recorded RabbitMQ delivery and failure constraints from rabbitmq-engineering for affected client code. Verify them against this task without requiring broker work for unrelated code.

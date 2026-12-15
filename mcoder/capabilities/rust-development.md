@@ -3,7 +3,7 @@ id: rust-development
 role: rust-engineering
 when: —
 after: []
-reads: ["rust_review_report", "rust_test_suite", "rust_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report"]
+reads: ["rust_review_report", "rust_test_suite", "rust_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "rabbitmq_changes_or_findings", "code_review_findings", "silent_failure_report"]
 outputs: ["rust_implementation"]
 checks: ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]
 intent_checks: {"rust.implement": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"], "rust.refactor": ["ownership_and_errors_sound", "rust_safety_and_security_clean", "cargo_checks_run"]}
@@ -23,7 +23,7 @@ Designs, implements, and refactors safe, idiomatic, performant Rust code with st
 
 For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
-When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
+When relevant outputs are present, use the verified library API or database, broker or client contract from recorded_outputs to guide this implementation.
 
 1. **Read context & originals:** inspect `Cargo.toml` (edition, `rust-version`, dependencies), target modules, and any `rust_review_report`, `rust_test_suite`, or `rust_build_report` in `recorded_outputs`. Open only the needed sections:
    - When `rust.implement` → `<package_root>/scripts/ecc/skills/rust-patterns/SKILL.source.md` (ownership, `Result`/`?`, enums/traits, concurrency, crate layout) plus `rules/rust/{coding-style,patterns,security}.md` and `rules/common/{coding-style,patterns,security}.md`.
@@ -50,3 +50,4 @@ Return `rust_implementation` as JSON `{"files_changed": ["..."], "decisions": ["
 - Intents mapped: `rust.implement`, `rust.refactor`.
 - Coexistence (ADR-0017): dropped Claude-only `~/.claude/settings.json` hook wiring from `rules/rust/hooks.md` and `security-reviewer` delegation from `rules/common/security.md`; upstream `hooks/hooks.json` is outside `selected_paths` (uninspected).
 - Relations: complementary with `rust-testing`, `rust-build-fix`, and `rust-review` (all bidirectional via `reads`); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers; beside `python-*` and `typescript-react-*` (distinct language tracks).
+- Relations: use recorded RabbitMQ delivery and failure constraints from rabbitmq-engineering for affected client code. Verify them against this task without requiring broker work for unrelated code.

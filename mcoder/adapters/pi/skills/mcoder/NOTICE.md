@@ -1,4 +1,4 @@
-MCoder v0.0.8 — Aggregated NOTICE
+MCoder v0.0.9 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MCoder:
 
@@ -32,6 +32,11 @@ The following upstream works are adapted and merged into MCoder:
 - modern-web-guidance — Apache-2.0 (see LICENSES/modern-web-guidance.txt)
   Modified and merged into MCoder.
   Third-party notices for material included in this source: scripts/modern-web-guidance/README.md
+
+- messaging — MIT (see LICENSES/messaging.txt)
+  Copyright (c) 2025 Alfio
+  Modified and merged into MCoder.
+  Third-party notices for material included in this source: scripts/messaging/plugins/messaging/LICENSES/neo-rabbitmq-MIT.txt
 
 Runtime Dependencies (Not Bundled):
   - pytest (>=7.4.0): MIT (separate target project dependency)

@@ -22,6 +22,7 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 | silent-failure-review | error-handling-reviewer | — | — | silent_failure_report | engineering.silent-failure-review |
 | postgres-engineering | postgres-specialist | — | — | postgres_changes_or_findings | data.postgres |
 | redis-engineering | redis-specialist | — | — | redis_changes_or_findings | data.redis |
+| rabbitmq-engineering | rabbitmq-specialist | — | — | rabbitmq_changes_or_findings | rabbitmq.design, rabbitmq.diagnose, rabbitmq.tune, rabbitmq.upgrade |
 | context7-docs | library-documentation | — | — | library_documentation | engineering.library-docs |
 | task-to-pr | task-to-pr | — | — | pr_review_result | engineering.task-to-pr |
 | web-platform-development | web-platform-development | — | — | web_platform_result | web.implement, web.review |
@@ -47,3 +48,5 @@ Programming specialist catalog for MCoder. One row per capability; the host AI c
 
 - Modern Web Guidance v1.0.4 adds native behavior, browser performance and project-wide legacy inspection. Each distinguishes read-only and change requests. A named feature stays with web-platform-development. A metric-led fix stays with web-platform-performance. A sweep stays with web-platform-modernization. Combine only explicitly requested outcomes.
 - React owns hooks, types and rendering, including rerender performance. Browser APIs inside components remain native work. Share current evidence through optional reads before a framework implementation, test, or cross-stack review. Keep extension development, aesthetic choices and SEO diagnosis outside this entry.
+- Messaging combines the RabbitMQ expert and production skill under one data specialist. Use matching Context7 and PostgreSQL evidence when available. Broker findings can feed Python, TypeScript, Rust or a cross-stack review. No client language, database or extra step is mandatory.
+- Semantic review of the new cases distinguishes an unexplained backlog from a controlled prefetch comparison, and a known RabbitMQ delivery issue from Kafka or chat. Client coding follows design only when requested. These decisions are separate from mechanical validation.

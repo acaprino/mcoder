@@ -11,7 +11,7 @@ MCoder is a plugin built with Muro. It is installed so that the work of the skil
 - `mcoder-rust`: Rust Development; Rust Testing; Rust Build Resolver; Rust Review
 - `mcoder-ponytail`: Engineering Review; Engineering Shortcut Ledger; Engineering Method and Evidence; Silent Failure Review; Task To Pr
 - `mcoder-test-quality`: Test Gap Analysis
-- `mcoder-data`: PostgreSQL Engineering; Redis Engineering
+- `mcoder-data`: PostgreSQL Engineering; Redis Engineering; RabbitMQ Engineering
 - `mcoder-library-docs`: Context7 Documentation
 - `mcoder-web-platform`: Native web features; Web performance; Legacy web modernization
 - `mcoder`: the whole catalog, when the work spans several of the skills above or none of them fits

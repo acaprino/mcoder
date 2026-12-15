@@ -3,7 +3,7 @@ id: typescript-react-development
 role: typescript-react-engineering
 when: —
 after: []
-reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "code_review_findings", "silent_failure_report", "web_platform_result", "web_performance", "web_modernization"]
+reads: ["ts_react_review_report", "ts_react_test_suite", "ts_react_build_report", "library_documentation", "postgres_changes_or_findings", "redis_changes_or_findings", "rabbitmq_changes_or_findings", "code_review_findings", "silent_failure_report", "web_platform_result", "web_performance", "web_modernization"]
 outputs: ["ts_react_implementation"]
 checks: ["types_and_hooks_sound", "ts_react_security_clean", "perf_hotspots_addressed", "vite_config_sound", "typecheck_and_lint_run"]
 intent_checks: {"ts-react.implement": ["types_and_hooks_sound", "ts_react_security_clean", "typecheck_and_lint_run"], "ts-react.performance": ["perf_hotspots_addressed", "types_and_hooks_sound", "typecheck_and_lint_run"], "ts-react.vite-config": ["vite_config_sound", "typecheck_and_lint_run"]}
@@ -25,7 +25,7 @@ If recorded, compare `web_platform_result`, `web_performance` or `web_modernizat
 
 For a requested fix, reuse relevant code_review_findings and silent_failure_report from this revision. Confirm the failure in the current code, preserve the agreed scope and link the regression test to that finding. A report alone gives no authority to edit.
 
-When relevant outputs are present, use the verified library API or database/client contract from recorded_outputs to guide this implementation.
+When relevant outputs are present, use the verified library API or database, broker or client contract from recorded_outputs to guide this implementation.
 
 1. **Read context & originals:** inspect target files, `package.json`, `tsconfig.json`, `vite.config.*`, any design-system constraints in the project, and prior `ts_react_review_report`, `ts_react_test_suite`, or `ts_react_build_report` in `recorded_outputs`. Open only the needed sections:
    - When `ts-react.implement` → `<package_root>/scripts/ecc/skills/coding-standards/SKILL.source.md`, `react-patterns/SKILL.source.md`, `rules/typescript/{coding-style,patterns,security}.md`, `rules/react/{coding-style,hooks,patterns,security}.md`, and `rules/common/{coding-style,patterns,security}.md`.
@@ -57,3 +57,4 @@ Return `ts_react_implementation` as JSON `{"files_changed": ["..."], "decisions"
 - Relations: complementary with `typescript-react-testing` (bidirectional via `reads`), `typescript-react-build-fix` (bidirectional via `reads`), and `typescript-react-review` (bidirectional via `reads`); feeds `engineering-review` via optional `reads` on cross-stack audits and `engineering-debt` via `shortcut:` markers; beside `python-*` and `rust-*` (distinct language tracks).
 
 - Relations: optional evidence from the three web-platform capabilities informs this step without triggering browser work.
+- Relations: use recorded RabbitMQ delivery and failure constraints from rabbitmq-engineering for affected client code. Verify them against this task without requiring broker work for unrelated code.

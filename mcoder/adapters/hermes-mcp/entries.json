@@ -90,15 +90,19 @@
     },
     {
       "name": "mcoder-data",
-      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client.",
+      "description": "Use for PostgreSQL SQL, schemas, migrations, indexes, query diagnostics or RLS, or Redis data modeling, keys, client connections, batching and timeouts; also when the user only reports the symptom: PostgreSQL queries that got slow, connections running out, statements stuck on locks or a tenant seeing another tenant's rows, or Redis calls that time out or block the client. Use for RabbitMQ topology, delivery guarantees, retry, outbox, security, upgrades, capacity or diagnosis, including stuck queues, missing or duplicate events, slow confirms and blocked publishers. Generic chat and other brokers are outside the RabbitMQ scope.",
       "capabilities": [
         "postgres-engineering",
-        "redis-engineering"
+        "redis-engineering",
+        "rabbitmq-engineering"
       ],
       "absorbs": [
         "supabase-postgres-best-practices",
         "redis-core",
-        "redis-connections"
+        "redis-connections",
+        "messaging",
+        "rabbitmq-production",
+        "rabbitmq-expert"
       ]
     },
     {
