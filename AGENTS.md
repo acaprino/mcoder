@@ -5,12 +5,12 @@ Do not add, run, or require automated checks of the repository's Markdown docume
 ## Verifying MCoder
 
 Edit the project through `mcoder.mp`. The plugin and marketplaces are generated.
-Keep the workflow call and `muro_ref` on the same MURO commit. Before a release
-make sure the commit is available upstream. Follow `docs/project-store.md#store-lab`
+Keep the workflow call and `muro_ref` on the same Mukade commit. Before a release
+make sure the commit is available upstream. Follow `factory/docs/project-store.md#store-lab`
 in that checkout. After intake or harmonization, trace each changed output to
 its consumer and check a nearby request that should take a different path.
 
-From this store, set `MURO_ROOT` to that checkout and `work` to a new temporary directory.
+From this store, set `MURO_ROOT` to the absolute path of `factory/` in that Mukade checkout and `work` to a new temporary directory.
 
 ```sh
 export MURO_ROOT PYTHONPATH="$MURO_ROOT" MURO_PROJECT="$work/project"
@@ -29,9 +29,9 @@ Keep review-only, repair and test-writing requests distinct. For swallowed excep
 
 ## Check context and intent boundaries
 
-Use the unpacked project and a MURO checkout supporting context evaluation.
+Use the unpacked project and the pinned Mukade factory.
 Keep the store's pinned build and its result separate until the workflow is
-updated. From this store, with that checkout on PYTHONPATH, run
+updated. From this store, with its `factory/` on PYTHONPATH, run
 
 ```sh
 python -m muro eval design --manifest "$MURO_PROJECT/sources.json" --cases .github/context-cases.json
