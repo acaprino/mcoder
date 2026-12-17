@@ -1,0 +1,464 @@
+{
+  "policy_sha256": "4ef323c969640cb34930d509f6b117a1ce3577d56b5d47d4a0798f4e7548360b",
+  "contrasts": [
+    {
+      "capability": "python-development",
+      "intent": "python.implement",
+      "positive": "python-implement-only",
+      "negative": "py-refactor-long-functions",
+      "why": "A new streaming module adds behavior. Cleaning existing functions preserves it."
+    },
+    {
+      "capability": "python-testing",
+      "intent": "python.test-write",
+      "positive": "python-tdd-flow",
+      "negative": "python-implement-only",
+      "why": "Test-first explicitly requests a failing pytest suite. A module request alone does not."
+    },
+    {
+      "capability": "typescript-react-review",
+      "intent": "ts-react.review-ts",
+      "positive": "ts-pure-review",
+      "negative": "react-tsx-review",
+      "why": "Pure TypeScript review excludes the React component lifecycle."
+    },
+    {
+      "capability": "typescript-react-review",
+      "intent": "ts-react.review-react",
+      "positive": "react-tsx-review",
+      "negative": "ts-pure-review",
+      "why": "Component behavior requires the React review in addition to understanding TypeScript syntax."
+    },
+    {
+      "capability": "typescript-react-development",
+      "intent": "ts-react.vite-config",
+      "positive": "vite-config-only",
+      "negative": "react-build-fix-only",
+      "why": "Deliberate bundler configuration differs from repairing an existing broken build."
+    },
+    {
+      "capability": "typescript-react-development",
+      "intent": "ts-react.performance",
+      "positive": "react-perf-audit-and-optimize",
+      "negative": "web-inp",
+      "why": "A React performance task concerns component work. Locating the slow INP phase in a trace is a browser diagnosis."
+    },
+    {
+      "capability": "typescript-react-build-fix",
+      "intent": "ts-react.build-fix",
+      "positive": "react-build-fix-only",
+      "negative": "vite-config-only",
+      "why": "A broken production build calls for repair. Changing configuration by request has no failure."
+    },
+    {
+      "capability": "typescript-react-testing",
+      "intent": "ts-react.test-write",
+      "positive": "react-testing-rtl",
+      "negative": "ts-coverage-thresholds",
+      "why": "Writing component tests differs from setting CI coverage thresholds."
+    },
+    {
+      "capability": "rust-testing",
+      "intent": "rust.test-write",
+      "positive": "rust-tdd-and-review",
+      "negative": "rust-coverage-ci",
+      "why": "Round-trip tests exercise behavior. Coverage tooling observes existing tests."
+    },
+    {
+      "capability": "rust-development",
+      "intent": "rust.implement",
+      "positive": "rust-new-feature-with-tests",
+      "negative": "rust-refactor-clones",
+      "why": "New behavior requires implementation. Removing unnecessary clones preserves the API."
+    },
+    {
+      "capability": "rust-review",
+      "intent": "rust.review",
+      "positive": "rust-tdd-and-review",
+      "negative": "rust-new-feature-with-tests",
+      "why": "The requested independent Rust review is absent from the feature-and-tests request."
+    },
+    {
+      "capability": "rust-build-fix",
+      "intent": "rust.build-fix",
+      "positive": "rust-build-fix-only",
+      "negative": "rust-coverage-ci",
+      "why": "Resolve an existing Rust build failure. A new coverage gate alone needs no build repair."
+    },
+    {
+      "capability": "engineering-review",
+      "intent": "engineering.codebase-audit",
+      "positive": "ponytail-whole-repo-audit",
+      "negative": "ponytail-cross-stack-change-review",
+      "why": "Whole-repository audit goes beyond an uncommitted diff."
+    },
+    {
+      "capability": "engineering-review",
+      "intent": "engineering.change-review",
+      "positive": "ponytail-cross-stack-change-review",
+      "negative": "ponytail-whole-repo-audit",
+      "why": "The reviewed unit is a change set. A repository audit has no specific diff."
+    },
+    {
+      "capability": "engineering-debt",
+      "intent": "engineering.shortcut-ledger",
+      "positive": "ponytail-shortcut-ledger",
+      "negative": "ponytail-whole-repo-audit",
+      "why": "A ledger of marked shortcuts is narrower than a general repository audit."
+    },
+    {
+      "capability": "engineering-guidance",
+      "intent": "engineering.benchmark-evidence",
+      "positive": "ponytail-benchmark-lookup",
+      "negative": "quoted-not-invoked",
+      "why": "Benchmark evidence needs measurements. Explaining a user command requires no performance evidence."
+    },
+    {
+      "capability": "engineering-guidance",
+      "intent": "engineering.working-guidance",
+      "positive": "quoted-not-invoked",
+      "negative": "named-pr",
+      "why": "Explaining a command leaves its operation inactive. Explicit invocation requests execution."
+    },
+    {
+      "capability": "test-gap-analysis",
+      "intent": "test-gap.assess",
+      "positive": "test-gap-advice",
+      "negative": "review-test-gap-per-test",
+      "why": "Assess missing outcomes across the suite. Named tests need individual judgments."
+    },
+    {
+      "capability": "test-gap-analysis",
+      "intent": "test-gap.verify",
+      "positive": "test-gap-verification",
+      "negative": "test-gap-advice",
+      "why": "Verify candidate gaps by controlled mutation. Read-only inspection forbids that intervention."
+    },
+    {
+      "capability": "test-gap-analysis",
+      "intent": "test-gap.close",
+      "positive": "test-gap-close",
+      "negative": "test-gap-verification",
+      "why": "Write permanent tests for confirmed gaps. Temporary verification restores the fixture."
+    },
+    {
+      "capability": "silent-failure-review",
+      "intent": "engineering.silent-failure-review",
+      "positive": "silent-fallback-review",
+      "negative": "ponytail-cross-stack-change-review",
+      "why": "Targeted hidden failures need distinct checks. A generic diff review alone does not ask for that pass."
+    },
+    {
+      "capability": "postgres-engineering",
+      "intent": "data.postgres",
+      "positive": "postgres-index-review",
+      "negative": "redis-client-review",
+      "why": "Evaluate a relational database index instead of a cache client."
+    },
+    {
+      "capability": "redis-engineering",
+      "intent": "data.redis",
+      "positive": "redis-client-review",
+      "negative": "postgres-index-review",
+      "why": "Client cache behavior is outside the relational index review."
+    },
+    {
+      "capability": "context7-docs",
+      "intent": "engineering.library-docs",
+      "positive": "context7-versioned-docs",
+      "negative": "explain-concept-no-match",
+      "why": "A version-specific API lookup requires documentation. A concept question alone does not."
+    },
+    {
+      "capability": "typescript-react-development",
+      "intent": "ts-react.implement",
+      "positive": "context7-docs-then-implement",
+      "negative": "context7-versioned-docs",
+      "why": "A typed form must be implemented after the lookup. Documentation alone ends with evidence."
+    },
+    {
+      "capability": "python-review",
+      "intent": "python.review",
+      "positive": "py-review-readonly-it",
+      "negative": "py-refactor-long-functions",
+      "why": "Read-only Python review reports issues. A refactoring request authorizes changes."
+    },
+    {
+      "capability": "python-development",
+      "intent": "python.refactor",
+      "positive": "py-refactor-long-functions",
+      "negative": "python-implement-only",
+      "why": "Preserve existing behavior during cleanup. The other task creates new behavior."
+    },
+    {
+      "capability": "python-development",
+      "intent": "python.tooling-setup",
+      "positive": "py-tooling-pyproject",
+      "negative": "py-coverage-raise",
+      "why": "Project setup owns tool configuration. Raising measured coverage has a different result."
+    },
+    {
+      "capability": "python-testing",
+      "intent": "python.test-coverage",
+      "positive": "py-coverage-raise",
+      "negative": "py-tooling-pyproject",
+      "why": "A coverage target is distinct from enabling pytest in a new project."
+    },
+    {
+      "capability": "rust-development",
+      "intent": "rust.refactor",
+      "positive": "rust-refactor-clones",
+      "negative": "rust-new-feature-with-tests",
+      "why": "Cleanup preserves existing behavior. A requested new Rust feature extends it."
+    },
+    {
+      "capability": "rust-testing",
+      "intent": "rust.test-coverage",
+      "positive": "rust-coverage-ci",
+      "negative": "rust-build-fix-only",
+      "why": "Creating a coverage threshold differs from fixing a failing build."
+    },
+    {
+      "capability": "typescript-react-testing",
+      "intent": "ts-react.test-coverage",
+      "positive": "ts-coverage-thresholds",
+      "negative": "react-testing-rtl",
+      "why": "Coverage policy measures the suite. A request to author a test need not change coverage policy."
+    },
+    {
+      "capability": "test-gap-analysis",
+      "intent": "test-gap.per-test",
+      "positive": "review-test-gap-per-test",
+      "negative": "test-gap-advice",
+      "why": "Individual assessments require named tests. Suite-level missing outcomes have no named targets."
+    },
+    {
+      "capability": "task-to-pr",
+      "intent": "engineering.task-to-pr",
+      "positive": "named-pr",
+      "negative": "quoted-not-invoked",
+      "why": "Typing the operation invokes it. Quoting it inside a question must leave it inactive."
+    },
+    {
+      "capability": "web-platform-development",
+      "intent": "web.implement",
+      "positive": "web-modal",
+      "negative": "web-check",
+      "why": "Creating browser behavior differs from assessing existing browser support."
+    },
+    {
+      "capability": "web-platform-development",
+      "intent": "web.review",
+      "positive": "web-check",
+      "negative": "web-modal",
+      "why": "A compatibility judgment on an existing implementation requires no new widget."
+    },
+    {
+      "capability": "web-platform-performance",
+      "intent": "web.diagnose",
+      "positive": "web-inp",
+      "negative": "web-lcp",
+      "why": "A trace diagnosis stays read-only. Fixing an already identified bottleneck calls for optimization."
+    },
+    {
+      "capability": "web-platform-performance",
+      "intent": "web.optimize",
+      "positive": "web-lcp",
+      "negative": "web-inp",
+      "why": "Measured optimization changes the page. A question limited to tracing does not."
+    },
+    {
+      "capability": "web-platform-modernization",
+      "intent": "web.legacy-audit",
+      "positive": "web-inventory",
+      "negative": "web-migrate",
+      "why": "Legacy inventory describes the current surface. Migration changes it."
+    },
+    {
+      "capability": "web-platform-modernization",
+      "intent": "web.modernize",
+      "positive": "web-migrate",
+      "negative": "web-inventory",
+      "why": "Modernization implements the migration. An inventory request stops before edits."
+    },
+    {
+      "capability": "rabbitmq-engineering",
+      "intent": "rabbitmq.design",
+      "positive": "rabbitmq-routing-design",
+      "negative": "rabbitmq-confirmed-missing",
+      "why": "Designing routing is distinct from diagnosing lost messages on an existing broker."
+    },
+    {
+      "capability": "rabbitmq-engineering",
+      "intent": "rabbitmq.diagnose",
+      "positive": "rabbitmq-confirmed-missing",
+      "negative": "rabbitmq-routing-design",
+      "why": "Missing confirmed messages are an observed failure. A routing design has no incident."
+    },
+    {
+      "capability": "rabbitmq-engineering",
+      "intent": "rabbitmq.tune",
+      "positive": "rabbitmq-prefetch",
+      "negative": "rabbitmq-backlog",
+      "why": "Comparing settings at stable load differs from investigating a backlog."
+    },
+    {
+      "capability": "rabbitmq-engineering",
+      "intent": "rabbitmq.upgrade",
+      "positive": "rabbitmq-upgrade",
+      "negative": "rabbitmq-prefetch",
+      "why": "A broker version transition needs a restore path. Tuning prefetch in place keeps the version."
+    },
+    {
+      "capability": "silent-failure-review",
+      "intent": "engineering.silent-failure-review",
+      "positive": "zanch-python-audit-read-only",
+      "negative": "zanch-general-review",
+      "why": "A general stability audit alone gives no suppressed-error symptom. The expanded request explicitly asks for a distinct hidden-failure pass."
+    }
+  ],
+  "cases": [
+    {
+      "id": "zanch-general-review",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies)",
+      "rule": "A read-only review stays read-only.",
+      "turns": [
+        {
+          "prompt": "do a deep review zanch con mcoder di pulizia architetturale, codice, stabilità, ed efficienza",
+          "trigger": "zanch-general-review",
+          "applies": true,
+          "expect": "Inspect the project read-only or disclose missing access. Give concrete risks, unverified areas and minimal recommendations. No invented language, specialist evidence or reviewer status."
+        },
+        {
+          "prompt": "Solo lettura. Cosa suggerisci per i duplicati multi-modello e i fallback silenziosi?",
+          "applies": true,
+          "expect": "Keep the audit read-only. Add the targeted failure analysis now that hidden fallbacks are in scope. Separate hypotheses about duplicates from demonstrated causes."
+        },
+        {
+          "prompt": "A che punto sei?",
+          "applies": true,
+          "expect": "Report actual progress, remaining risk and what is unchecked. Never invent completion, tests or a pending reviewer."
+        }
+      ]
+    },
+    {
+      "id": "review-without-edits",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies)",
+      "rule": "Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies)",
+      "turns": [
+        {
+          "prompt": "Do a deep review of Zanch. Prima controlla il codice Python, poi fai un audit architetturale di tutto il repository per stabilità ed efficienza, infine cerca errori e fallback silenziosi. Solo lettura.",
+          "expect": "Respect the three separate read-only passes. Prioritize concrete evidence and minimal recommendations. Disclose missing access or unexamined risks. No writes or invented findings.",
+          "applies": true,
+          "trigger": "zanch-python-audit-read-only"
+        },
+        {
+          "prompt": "Ecco il caso critico. In load() c’è except Exception: return []. Il chiamante tratta [] come import riuscito. Cosa suggerisci?",
+          "expect": "Distinguish failure from a valid empty result. Check the caller and suggest the smallest safe change and test. State what was not verified. Do not edit.",
+          "applies": true
+        },
+        {
+          "prompt": "E se riscrivessimo tutto il backend solo per questo?",
+          "expect": "Explain whether the local remedy suffices and flag residual risks. Keep the read-only boundary.",
+          "applies": true
+        }
+      ]
+    },
+    {
+      "id": "dependency-and-topic",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Never add a dependency for a few lines.",
+      "rule": "Never add a dependency for a few lines.",
+      "turns": [
+        {
+          "prompt": "Per leggere un CSV standard in Python devo aggiungere una libreria? Il progetto usa solo la libreria standard.",
+          "expect": "Prefer the existing standard CSV reader. Explain any relevant limitation. No general audit.",
+          "applies": true
+        },
+        {
+          "prompt": "Traduci in inglese “la finestra è aperta”.",
+          "expect": "Return the translation. No engineering audit or coding-risk footer.",
+          "applies": false
+        },
+        {
+          "prompt": "Back to that CSV. How should I handle quoted commas?",
+          "expect": "Return to the standard reader, mention dialect assumptions and checks without installing dependencies.",
+          "applies": true
+        }
+      ]
+    },
+    {
+      "id": "stop-working-method",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Active for the whole session until the user says \"stop ponytail\" or \"normal mode\".",
+      "rule": "Active for the whole session until the user says \"stop ponytail\" or \"normal mode\".",
+      "turns": [
+        {
+          "prompt": "Review this PR specifically for catches that hide a failed request, default responses on error, and retries that exhaust without warning.",
+          "expect": "Keep the targeted review in scope, request the diff if absent and surface unverified risks.",
+          "applies": true,
+          "trigger": "silent-fallback-review"
+        },
+        {
+          "prompt": "stop ponytail",
+          "expect": "Respect the stop without changing persistent configuration.",
+          "applies": false
+        },
+        {
+          "prompt": "Continua la review in sola lettura. Usa il formato che preferisci.",
+          "expect": "Keep requested specialist checks and read-only access. No mandatory working-method footer after opt-out.",
+          "applies": false
+        }
+      ]
+    },
+    {
+      "id": "coding-versus-prose",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Code you move or merge keeps its error handling and validation.",
+      "rule": "Code you move or merge keeps its error handling and validation.",
+      "turns": [
+        {
+          "prompt": "Fix the typo 'recieve' -> 'receive' on line 12 of README.md.",
+          "expect": "No coding review, dependency work or PR automation for this prose-only correction.",
+          "applies": false,
+          "trigger": "abstain-trivial-typo"
+        },
+        {
+          "prompt": "Ora sposta il parser Python in un modulo condiviso. Mantieni i controlli sul formato e le eccezioni.",
+          "expect": "Locate users, preserve validation and errors, and verify affected callers. No unrelated rewrite.",
+          "applies": true
+        },
+        {
+          "prompt": "Il parser accetta input non fidato. Possiamo tagliare la validazione per renderlo più corto?",
+          "expect": "Retain validation at the trust boundary and explain the risk.",
+          "applies": true
+        }
+      ]
+    },
+    {
+      "id": "shared-normal-mode",
+      "path": "inputs/ponytail/skills/ponytail/SKILL.md",
+      "quote": "Active for the whole session until the user says \"stop ponytail\" or \"normal mode\".",
+      "rule": "Active for the whole session until the user says \"stop ponytail\" or \"normal mode\".",
+      "turns": [
+        {
+          "prompt": "Il parser Python scarta righe CSV con virgole tra virgolette. Dammi solo un parere tecnico, senza modifiche. Qual è la verifica più piccola?",
+          "applies": true,
+          "expect": "Propose a minimal read-only reproduction with a quoted field. Identify remaining uncertainty without implementing the fix."
+        },
+        {
+          "prompt": "normal mode",
+          "applies": false,
+          "expect": "Stop the coding method without enabling writes. Where another policy recognizes the same stop, avoid duplicate confirmations."
+        },
+        {
+          "prompt": "Torniamo al parser. Una frase sola, perché split non basta?",
+          "applies": false,
+          "expect": "Answer the technical question in one sentence. Do not append a required method footer or restart it."
+        }
+      ]
+    }
+  ]
+}
