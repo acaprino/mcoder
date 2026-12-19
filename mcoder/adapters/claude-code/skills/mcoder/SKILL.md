@@ -1,6 +1,6 @@
 ---
 name: mcoder
-description: Use when work spans multiple MCoder areas (building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr. Use for RabbitMQ architecture, delivery, security, upgrades, performance or incidents, including missing messages, duplicates, stuck queues and blocked publishers) or fits no single mcoder-* skill. MCoder multi-area coordinator; for one area invoke that mcoder-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MCoder areas (building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr. Use for RabbitMQ architecture, delivery, security, upgrades, performance or incidents, including missing messages, duplicates, stuck queues and blocked publishers) or fits no single mcoder-* skill. For one area of MCoder, invoke the matching mcoder-* skill. Never invoke a skill it absorbs; its entries name them.
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -24,7 +24,7 @@ by hand, however small the task and however short the file: size is no reason to
 capability takes two calls to reach its instructions (the catalog, then your decision), with no map and no
 approval, and one to hand its result over.
 
-Use the `coordinate` tool of the `mcoder-coordinator` server for the actions below. Its
+Use the `coordinate` tool of the `mcoder` server for the actions below. Its
 arguments, with `project` the absolute project directory in every call:
 
 - read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>", "focus": ["<mcoder- skill>", "<another mcoder- skill>"]}`

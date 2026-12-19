@@ -18,8 +18,9 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 
 Use Coordinated work for Task To Pr.
 
-1. For a link marked **load saved inputs first**, call `coordinate` on `mcoder-coordinator`
-   with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `mcoder` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
    CLI: `python "<skill-directory>/../mcoder/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
    continue under Coordinated work.

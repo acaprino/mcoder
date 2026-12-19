@@ -1,6 +1,6 @@
 {
   "servers": {
-    "mcoder-coordinator": {
+    "mcoder": {
       "type": "stdio",
       "command": "python",
       "args": [

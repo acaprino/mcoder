@@ -4,7 +4,7 @@ const serverRoot = fileURLToPath(new URL("../skills/mcoder", import.meta.url));
 const place = (value) => value.replaceAll("<package_root>", () => serverRoot);
 const servers = [
   {
-    "name": "mcoder-coordinator",
+    "name": "mcoder",
     "command": "python",
     "args": [
       "<package_root>/muro.py",
