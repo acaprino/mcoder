@@ -1,0 +1,8 @@
+{
+  "name": "mcoder",
+  "version": "0.0.12",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  }
+}

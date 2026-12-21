@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mcoder": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/mcoder/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

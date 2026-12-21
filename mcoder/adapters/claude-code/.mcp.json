@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcoder": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/mcoder/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "policies": [
+    "ponytail/skills/ponytail"
+  ],
+  "intents": [
+    {
+      "id": "dev-python",
+      "goal": "Implementare o rifattorizzare codice Python e coprirlo con test mirati.",
+      "exclude": "Sola revisione o sole prove su codice invariato.",
+      "command": "dev-python",
+      "steps": [
+        "ecc/skills/python-patterns",
+        "ecc/skills/python-testing"
+      ]
+    },
+    {
+      "id": "dev-test-python",
+      "goal": "Aggiungere fixture e test pytest a un modulo esistente.",
+      "exclude": "Riscrivere il modulo di produzione.",
+      "command": "dev-test-python",
+      "steps": [
+        "ecc/skills/python-testing"
+      ]
+    },
+    {
+      "id": "dev-react",
+      "goal": "Creare o modificare componenti e flussi React con test dei comportamenti.",
+      "exclude": "Solo design o misurazione delle prestazioni.",
+      "command": "dev-react",
+      "steps": [
+        "ecc/skills/react-patterns",
+        "ecc/skills/react-testing"
+      ]
+    },
+    {
+      "id": "dev-react-lento",
+      "goal": "Diagnosticare render ripetuti o interazioni lente in React.",
+      "exclude": "Problemi di rete o configurazione Vite.",
+      "command": "dev-react-lento",
+      "steps": [
+        "ecc/skills/react-performance"
+      ]
+    },
+    {
+      "id": "dev-vite",
+      "goal": "Configurare Vite o risolvere problemi di bundling e import.",
+      "exclude": "Ottimizzare i render React.",
+      "command": "dev-vite",
+      "steps": [
+        "ecc/skills/vite-patterns"
+      ]
+    },
+    {
+      "id": "dev-rust",
+      "goal": "Implementare modifiche Rust con gestione degli errori e prove di regressione.",
+      "exclude": "Sola revisione o soli test.",
+      "command": "dev-rust",
+      "steps": [
+        "ecc/skills/rust-patterns",
+        "ecc/skills/rust-testing"
+      ]
+    },
+    {
+      "id": "dev-test-rust",
+      "goal": "Scrivere test unitari o di integrazione Rust per un contratto esistente.",
+      "exclude": "Cambiare quel contratto.",
+      "command": "dev-test-rust",
+      "steps": [
+        "ecc/skills/rust-testing"
+      ]
+    },
+    {
+      "id": "dev-review",
+      "goal": "Rivedere un diff per correttezza, rischi e regressioni senza modificare file.",
+      "exclude": "Intero repository o richiesta di correzione.",
+      "command": "dev-review",
+      "steps": [
+        "ponytail/skills/ponytail-review"
+      ]
+    },
+    {
+      "id": "dev-audit",
+      "goal": "Esaminare un intero repository e ordinare i problemi per impatto.",
+      "exclude": "Solo diff corrente o inventario delle scorciatoie.",
+      "command": "dev-audit",
+      "steps": [
+        "ponytail/skills/ponytail-audit"
+      ]
+    },
+    {
+      "id": "dev-copertura",
+      "goal": "Individuare comportamenti che i test attuali non proteggono.",
+      "exclude": "Scrivere un'intera suite da zero.",
+      "command": "dev-copertura",
+      "steps": [
+        "dotnet-test/skills/test-gap-analysis"
+      ]
+    },
+    {
+      "id": "dev-postgres",
+      "goal": "Migliorare query, indici, schema o policy di accesso PostgreSQL.",
+      "exclude": "Cache o code di messaggi.",
+      "command": "dev-postgres",
+      "steps": [
+        "supabase-postgres/skills/supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "dev-redis",
+      "goal": "Scegliere strutture Redis, chiavi, TTL e operazioni efficienti.",
+      "exclude": "Problemi di connessione o pool.",
+      "command": "dev-redis",
+      "steps": [
+        "redis/skills/redis-core"
+      ]
+    },
+    {
+      "id": "dev-pool",
+      "goal": "Risolvere timeout, riconnessioni e saturazione dei client Redis.",
+      "exclude": "Progettare le chiavi della cache.",
+      "command": "dev-pool",
+      "steps": [
+        "redis/skills/redis-connections"
+      ]
+    },
+    {
+      "id": "dev-rabbitmq",
+      "goal": "Progettare o diagnosticare consegna, retry e code di errore RabbitMQ.",
+      "exclude": "Redis o database relazionali.",
+      "command": "dev-rabbitmq",
+      "steps": [
+        "messaging/skills/rabbitmq-production"
+      ]
+    },
+    {
+      "id": "dev-api",
+      "goal": "Verificare la firma di una API o il comportamento documentato di una libreria.",
+      "exclude": "Ricerca di articoli scientifici.",
+      "command": "dev-api",
+      "steps": [
+        "context7/skills/find-docs"
+      ]
+    }
+  ]
+}

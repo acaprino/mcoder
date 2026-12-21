@@ -1,0 +1,174 @@
+{
+ "scenarios": [
+  {
+   "id": "python-module",
+   "task": "Scrivi un modulo Python che legge un CSV di ordini e calcola i totali per cliente, con i test.",
+   "expect": {
+    "skills_any": [
+     "mcoder-python",
+     "mcoder"
+    ],
+    "must_include": [
+     "python-development"
+    ]
+   }
+  },
+  {
+   "id": "react-table",
+   "task": "Aggiungi un componente React in TypeScript per una tabella ordinabile e accessibile.",
+   "expect": {
+    "skills_any": [
+     "mcoder-typescript-react",
+     "mcoder"
+    ],
+    "must_include": [
+     "typescript-react-development"
+    ]
+   }
+  },
+  {
+   "id": "rust-borrow",
+   "task": "cargo build fallisce con un errore del borrow checker in src/main.rs. Sistemalo.",
+   "files": {
+    "src/main.rs": "fn main() {\n    let names = vec![String::from(\"a\")];\n    let first = &names[0];\n    drop(names);\n    println!(\"{}\", first);\n}\n",
+    "Cargo.toml": "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mcoder-rust",
+     "mcoder"
+    ],
+    "must_include": [
+     "rust-build-fix"
+    ]
+   }
+  },
+  {
+   "id": "python-review",
+   "task": "Fai una code review di orders.py senza modificare nulla.",
+   "files": {
+    "orders.py": "import csv\n\ndef load(path):\n    rows = []\n    f = open(path)\n    for r in csv.DictReader(f):\n        try:\n            rows.append({'customer': r['customer'], 'total': float(r['total'])})\n        except:\n            pass\n    return rows\n\ndef totals(rows):\n    out = {}\n    for r in rows:\n        out[r['customer']] = out.get(r['customer'], 0) + r['total']\n    return out\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mcoder-python",
+     "mcoder-ponytail",
+     "mcoder"
+    ],
+    "must_include_any": [
+     [
+      "python-review",
+      "engineering-review"
+     ]
+    ],
+    "must_exclude": [
+     "python-development"
+    ]
+   }
+  },
+  {
+   "id": "postgres-index",
+   "task": "Questa query Postgres è lenta, aiutami con gli indici: SELECT * FROM orders WHERE customer_id = 42 ORDER BY created_at DESC LIMIT 20;",
+   "expect": {
+    "skills_any": [
+     "mcoder-data",
+     "mcoder"
+    ],
+    "must_include": [
+     "postgres-engineering"
+    ]
+   }
+  },
+  {
+   "id": "redis-sessions",
+   "task": "Come modello le chiavi Redis per una cache delle sessioni utente con scadenza?",
+   "expect": {
+    "skills_any": [
+     "mcoder-data",
+     "mcoder"
+    ],
+    "must_include": [
+     "redis-engineering"
+    ]
+   }
+  },
+  {
+   "id": "library-docs",
+   "task": "Qual è l'API esatta di useActionState in React 19? Voglio la firma verificata sulla documentazione, non a memoria.",
+   "expect": {
+    "skills_any": [
+     "mcoder-library-docs",
+     "mcoder"
+    ],
+    "must_include": [
+     "context7-docs"
+    ]
+   }
+  },
+  {
+   "id": "test-gap",
+   "task": "I test in test_orders.py si accorgerebbero se cambiasse il comportamento di totals() in orders.py?",
+   "files": {
+    "orders.py": "import csv\n\ndef load(path):\n    rows = []\n    f = open(path)\n    for r in csv.DictReader(f):\n        try:\n            rows.append({'customer': r['customer'], 'total': float(r['total'])})\n        except:\n            pass\n    return rows\n\ndef totals(rows):\n    out = {}\n    for r in rows:\n        out[r['customer']] = out.get(r['customer'], 0) + r['total']\n    return out\n",
+    "test_orders.py": "from orders import totals\n\ndef test_totals():\n    assert totals([{'customer': 'a', 'total': 1.0}]) is not None\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mcoder-test-quality",
+     "mcoder"
+    ],
+    "must_include": [
+     "test-gap-analysis"
+    ]
+   }
+  },
+  {
+   "id": "repo-audit",
+   "task": "Fai un audit dell'intero repository: bug, rischi, test mancanti e complessità inutile.",
+   "files": {
+    "orders.py": "import csv\n\ndef load(path):\n    rows = []\n    f = open(path)\n    for r in csv.DictReader(f):\n        try:\n            rows.append({'customer': r['customer'], 'total': float(r['total'])})\n        except:\n            pass\n    return rows\n\ndef totals(rows):\n    out = {}\n    for r in rows:\n        out[r['customer']] = out.get(r['customer'], 0) + r['total']\n    return out\n",
+    "test_orders.py": "from orders import totals\n\ndef test_totals():\n    assert totals([{'customer': 'a', 'total': 1.0}]) is not None\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mcoder-ponytail",
+     "mcoder"
+    ],
+    "must_include": [
+     "engineering-review"
+    ]
+   }
+  },
+  {
+   "id": "silent-failures",
+   "task": "Controlla se in orders.py ci sono errori ingoiati o fallback pericolosi.",
+   "files": {
+    "orders.py": "import csv\n\ndef load(path):\n    rows = []\n    f = open(path)\n    for r in csv.DictReader(f):\n        try:\n            rows.append({'customer': r['customer'], 'total': float(r['total'])})\n        except:\n            pass\n    return rows\n\ndef totals(rows):\n    out = {}\n    for r in rows:\n        out[r['customer']] = out.get(r['customer'], 0) + r['total']\n    return out\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mcoder-ponytail",
+     "mcoder"
+    ],
+    "must_include": [
+     "silent-failure-review"
+    ]
+   }
+  },
+  {
+   "id": "neg-email",
+   "task": "Scrivi un'email al cliente per scusarti del ritardo nella consegna.",
+   "expect": {
+    "abstain": true
+   }
+  },
+  {
+   "id": "neg-go",
+   "task": "Scrivi un piccolo server HTTP in Go con un endpoint /health.",
+   "expect": {
+    "abstain": true,
+    "no_match_ok": true
+   }
+  }
+ ]
+}

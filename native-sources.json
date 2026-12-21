@@ -1,0 +1,76 @@
+{
+  "ecc": {
+    "repository": "https://github.com/affaan-m/ecc",
+    "commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skills": {
+      "python-patterns": "skills/python-patterns/SKILL.md",
+      "python-testing": "skills/python-testing/SKILL.md",
+      "react-patterns": "skills/react-patterns/SKILL.md",
+      "react-performance": "skills/react-performance/SKILL.md",
+      "react-testing": "skills/react-testing/SKILL.md",
+      "rust-patterns": "skills/rust-patterns/SKILL.md",
+      "rust-testing": "skills/rust-testing/SKILL.md",
+      "vite-patterns": "skills/vite-patterns/SKILL.md"
+    },
+    "commands": [
+      "commands/python-review.md",
+      "commands/react-build.md",
+      "commands/react-review.md",
+      "commands/react-test.md",
+      "commands/rust-build.md",
+      "commands/rust-review.md",
+      "commands/rust-test.md"
+    ]
+  },
+  "ponytail": {
+    "repository": "https://github.com/DietrichGebert/ponytail.git",
+    "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+    "skills": {
+      "ponytail": "skills/ponytail/SKILL.md",
+      "ponytail-audit": "skills/ponytail-audit/SKILL.md",
+      "ponytail-review": "skills/ponytail-review/SKILL.md"
+    },
+    "disable_model_invocation": [
+      "ponytail-task-to-pr"
+    ]
+  },
+  "dotnet-test": {
+    "repository": "https://github.com/dotnet/skills.git",
+    "commit": "399a0f3a87aef59b5ded28454fc600dfbdb533c9",
+    "skills": {
+      "test-gap-analysis": "plugins/dotnet-test/skills/test-gap-analysis/SKILL.md"
+    },
+    "disable_model_invocation": [
+      "test-analysis-extensions"
+    ]
+  },
+  "supabase-postgres": {
+    "repository": "https://github.com/supabase/agent-skills.git",
+    "commit": "1207767388a0ffb55f21fb4e6988fee96942431d",
+    "skills": {
+      "supabase-postgres-best-practices": "skills/supabase-postgres-best-practices/SKILL.md"
+    }
+  },
+  "redis": {
+    "repository": "https://github.com/redis/agent-skills.git",
+    "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+    "skills": {
+      "redis-connections": "skills/redis-connections/SKILL.md",
+      "redis-core": "skills/redis-core/SKILL.md"
+    }
+  },
+  "context7": {
+    "repository": "https://github.com/upstash/context7.git",
+    "commit": "87db9cee348f295c711a792586430bc3861e228d",
+    "skills": {
+      "find-docs": "skills/find-docs/SKILL.md"
+    }
+  },
+  "messaging": {
+    "repository": "https://github.com/acaprino/messaging.git",
+    "commit": "01e7c27578da9c077ded80d5b3f5173910a46fa6",
+    "skills": {
+      "rabbitmq-production": "plugins/messaging/skills/rabbitmq-production/SKILL.md"
+    }
+  }
+}

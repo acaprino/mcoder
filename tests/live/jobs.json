@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  {
+   "id": "mcoder-repo-audit",
+   "task": "Fai un audit dell'intero repository: bug, rischi, test mancanti e complessità inutile. Poi correggi i problemi che trovi e aggiungi i test che mancano.",
+   "files": {
+    "orders.py": "import csv\n\ndef load(path):\n    rows = []\n    f = open(path)\n    for r in csv.DictReader(f):\n        try:\n            rows.append({'customer': r['customer'], 'total': float(r['total'])})\n        except:\n            pass\n    return rows\n\ndef totals(rows):\n    out = {}\n    for r in rows:\n        out[r['customer']] = out.get(r['customer'], 0) + r['total']\n    return out\n",
+    "test_orders.py": "from orders import totals\n\ndef test_totals():\n    assert totals([{'customer': 'a', 'total': 1.0}]) is not None\n"
+   },
+   "persona": "You are Davide, a backend developer who inherited this small Python repository. You want the audit and then the real fixes applied with tests, in this repository. You have Python 3 and pytest installed. You approve reasonable plans quickly and prefer the assistant to decide details itself.",
+   "max_user_turns": 6,
+   "max_turns": 90,
+   "timeout": 2400
+  }
+ ]
+}
