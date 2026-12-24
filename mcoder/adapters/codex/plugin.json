@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mcoder",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Use when building, testing or reviewing Python, React, TypeScript, Vite, Rust or native web features. Covers browser compatibility, Core Web Vitals and legacy web migration, PostgreSQL, Redis, versioned APIs, test gaps, silent failures, Ponytail audits, guidance and shortcut tracking. Symptoms include broken builds, hydration errors, slow code or queries, oversized bundles, locks, tenant isolation errors, exhausted connections and missing logs. Reviews are read-only. PR automation requires explicit /ponytail-task-to-pr. Use for RabbitMQ architecture, delivery, security, upgrades, performance or incidents, including missing messages, duplicates, stuck queues and blocked publishers.",
   "extensions": {
     "com.openai": {
